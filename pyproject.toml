@@ -1,7 +1,44 @@
 [project]
 name = "nmix"
 version = "0.1.0"
-description = "Add your description here"
+description = "A self-contained Nuke light-render channel mixer."
 readme = "README.md"
-requires-python = ">=3.12"
-dependencies = []
+requires-python = ">=3.11"
+dependencies = [
+    "pyside6>=6.12.0",
+    "qt-py>=2.0.7",
+]
+
+[build-system]
+build-backend = "hatchling.build"
+requires = ["hatchling"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.9",
+    "types-nuke>=13.2.8.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+exclude = ["nmix.legacy", "nmix.legacy.*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+src = ["src", "tests"]
+exclude = ["src/nmix/legacy"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+"package.py" = ["F821"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
