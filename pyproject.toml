@@ -20,10 +20,6 @@ dev = [
     "types-nuke>=13.2.8.0",
 ]
 
-[tool.setuptools.packages.find]
-where = ["src"]
-exclude = ["nmix.legacy", "nmix.legacy.*"]
-
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 
@@ -31,7 +27,6 @@ testpaths = ["tests"]
 line-length = 88
 target-version = "py311"
 src = ["src", "tests"]
-exclude = ["archive", "src/nmix/legacy"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
