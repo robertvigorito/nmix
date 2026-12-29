@@ -1,0 +1,2246 @@
+set cut_paste_input [stack 0]
+version 17.1 v3
+push $cut_paste_input
+Group {
+ name Nmix1
+ knobChanged "try:\n    from nmix.callbacks import knob_changed\nexcept ImportError:\n    pass\nelse:\n    knob_changed()\n"
+ tile_color 0xffff
+ selected true
+ show_group_view true
+ addUserKnob {20 nmix}
+ addUserKnob {52 nmix_table l "" -STARTLINE T "__import__('nmix.qt_widgets.tabs', fromlist=\['tabs']).LightMixTabWidget()"}
+ addUserKnob {26 nmix_table_divider l "" +STARTLINE}
+ addUserKnob {1 nmix_layers l "" +STARTLINE +INVISIBLE}
+ nmix_layers "LS0 LS1 LS2 LS3 LS4 LS5 LS6 LS7 LS8 LS9 LS10 LS11 LS12 LS13 LS14 LS15 LS16 LS17 LS18 LS19"
+ addUserKnob {6 nmix_solo_active l "" -STARTLINE +INVISIBLE}
+ nmix_solo_active {{"LS0_solo || LS1_solo || LS2_solo || LS3_solo || LS4_solo || LS5_solo || LS6_solo || LS7_solo || LS8_solo || LS9_solo || LS10_solo || LS11_solo || LS12_solo || LS13_solo || LS14_solo || LS15_solo || LS16_solo || LS17_solo || LS18_solo || LS19_solo"}}
+ addUserKnob {20 LS0_group l LS0 n 2}
+ addUserKnob {6 LS0_group_visible l "" -STARTLINE +INVISIBLE}
+ addUserKnob {19 LS0_gain l gain R 0 4}
+ LS0_gain 1
+ addUserKnob {6 LS0_gain_in_stops l "" -STARTLINE +INVISIBLE}
+ addUserKnob {41 LS0_multiply l multiply T Grade_LS0.multiply}
+ addUserKnob {41 LS0_offset l offset T Grade_LS0.add}
+ addUserKnob {41 LS0_gamma l gamma T Grade_LS0.gamma}
+ addUserKnob {41 LS0_saturation l saturation T Saturation_LS0.saturation}
+ addUserKnob {6 LS0_cc_disable l "disable cc" t "Turn off this light's grades." +STARTLINE}
+ addUserKnob {6 LS0_solo l solo t "Show only this light. Turns off any other solo." -STARTLINE}
+ addUserKnob {6 LS0_mute l mute t "Remove this light from the result." -STARTLINE}
+ addUserKnob {6 LS0_use_exposure l "use exposure" t "Turn the gain knob into exposure, in stops." -STARTLINE}
+ addUserKnob {20 LS0_group_end l "" -STARTLINE n -1}
+ addUserKnob {20 LS1_group l LS1 n 2}
+ addUserKnob {6 LS1_group_visible l "" -STARTLINE +INVISIBLE}
+ addUserKnob {19 LS1_gain l gain R 0 4}
+ LS1_gain 1
+ addUserKnob {6 LS1_gain_in_stops l "" -STARTLINE +INVISIBLE}
+ addUserKnob {41 LS1_multiply l multiply T Grade_LS1.multiply}
+ addUserKnob {41 LS1_offset l offset T Grade_LS1.add}
+ addUserKnob {41 LS1_gamma l gamma T Grade_LS1.gamma}
+ addUserKnob {41 LS1_saturation l saturation T Saturation_LS1.saturation}
+ addUserKnob {6 LS1_cc_disable l "disable cc" t "Turn off this light's grades." +STARTLINE}
+ addUserKnob {6 LS1_solo l solo t "Show only this light. Turns off any other solo." -STARTLINE}
+ addUserKnob {6 LS1_mute l mute t "Remove this light from the result." -STARTLINE}
+ addUserKnob {6 LS1_use_exposure l "use exposure" t "Turn the gain knob into exposure, in stops." -STARTLINE}
+ addUserKnob {20 LS1_group_end l "" -STARTLINE n -1}
+ addUserKnob {20 LS2_group l LS2 n 2}
+ addUserKnob {6 LS2_group_visible l "" -STARTLINE +INVISIBLE}
+ addUserKnob {19 LS2_gain l gain R 0 4}
+ LS2_gain 1
+ addUserKnob {6 LS2_gain_in_stops l "" -STARTLINE +INVISIBLE}
+ addUserKnob {41 LS2_multiply l multiply T Grade_LS2.multiply}
+ addUserKnob {41 LS2_offset l offset T Grade_LS2.add}
+ addUserKnob {41 LS2_gamma l gamma T Grade_LS2.gamma}
+ addUserKnob {41 LS2_saturation l saturation T Saturation_LS2.saturation}
+ addUserKnob {6 LS2_cc_disable l "disable cc" t "Turn off this light's grades." +STARTLINE}
+ addUserKnob {6 LS2_solo l solo t "Show only this light. Turns off any other solo." -STARTLINE}
+ addUserKnob {6 LS2_mute l mute t "Remove this light from the result." -STARTLINE}
+ addUserKnob {6 LS2_use_exposure l "use exposure" t "Turn the gain knob into exposure, in stops." -STARTLINE}
+ addUserKnob {20 LS2_group_end l "" -STARTLINE n -1}
+ addUserKnob {20 LS3_group l LS3 n 2}
+ addUserKnob {6 LS3_group_visible l "" -STARTLINE +INVISIBLE}
+ addUserKnob {19 LS3_gain l gain R 0 4}
+ LS3_gain 1
+ addUserKnob {6 LS3_gain_in_stops l "" -STARTLINE +INVISIBLE}
+ addUserKnob {41 LS3_multiply l multiply T Grade_LS3.multiply}
+ addUserKnob {41 LS3_offset l offset T Grade_LS3.add}
+ addUserKnob {41 LS3_gamma l gamma T Grade_LS3.gamma}
+ addUserKnob {41 LS3_saturation l saturation T Saturation_LS3.saturation}
+ addUserKnob {6 LS3_cc_disable l "disable cc" t "Turn off this light's grades." +STARTLINE}
+ addUserKnob {6 LS3_solo l solo t "Show only this light. Turns off any other solo." -STARTLINE}
+ addUserKnob {6 LS3_mute l mute t "Remove this light from the result." -STARTLINE}
+ addUserKnob {6 LS3_use_exposure l "use exposure" t "Turn the gain knob into exposure, in stops." -STARTLINE}
+ addUserKnob {20 LS3_group_end l "" -STARTLINE n -1}
+ addUserKnob {20 LS4_group l LS4 n 2}
+ addUserKnob {6 LS4_group_visible l "" -STARTLINE +INVISIBLE}
+ addUserKnob {19 LS4_gain l gain R 0 4}
+ LS4_gain 1
+ addUserKnob {6 LS4_gain_in_stops l "" -STARTLINE +INVISIBLE}
+ addUserKnob {41 LS4_multiply l multiply T Grade_LS4.multiply}
+ addUserKnob {41 LS4_offset l offset T Grade_LS4.add}
+ addUserKnob {41 LS4_gamma l gamma T Grade_LS4.gamma}
+ addUserKnob {41 LS4_saturation l saturation T Saturation_LS4.saturation}
+ addUserKnob {6 LS4_cc_disable l "disable cc" t "Turn off this light's grades." +STARTLINE}
+ addUserKnob {6 LS4_solo l solo t "Show only this light. Turns off any other solo." -STARTLINE}
+ addUserKnob {6 LS4_mute l mute t "Remove this light from the result." -STARTLINE}
+ addUserKnob {6 LS4_use_exposure l "use exposure" t "Turn the gain knob into exposure, in stops." -STARTLINE}
+ addUserKnob {20 LS4_group_end l "" -STARTLINE n -1}
+ addUserKnob {20 LS5_group l LS5 n 2}
+ addUserKnob {6 LS5_group_visible l "" -STARTLINE +INVISIBLE}
+ addUserKnob {19 LS5_gain l gain R 0 4}
+ LS5_gain 1
+ addUserKnob {6 LS5_gain_in_stops l "" -STARTLINE +INVISIBLE}
+ addUserKnob {41 LS5_multiply l multiply T Grade_LS5.multiply}
+ addUserKnob {41 LS5_offset l offset T Grade_LS5.add}
+ addUserKnob {41 LS5_gamma l gamma T Grade_LS5.gamma}
+ addUserKnob {41 LS5_saturation l saturation T Saturation_LS5.saturation}
+ addUserKnob {6 LS5_cc_disable l "disable cc" t "Turn off this light's grades." +STARTLINE}
+ addUserKnob {6 LS5_solo l solo t "Show only this light. Turns off any other solo." -STARTLINE}
+ addUserKnob {6 LS5_mute l mute t "Remove this light from the result." -STARTLINE}
+ addUserKnob {6 LS5_use_exposure l "use exposure" t "Turn the gain knob into exposure, in stops." -STARTLINE}
+ addUserKnob {20 LS5_group_end l "" -STARTLINE n -1}
+ addUserKnob {20 LS6_group l LS6 n 2}
+ addUserKnob {6 LS6_group_visible l "" -STARTLINE +INVISIBLE}
+ addUserKnob {19 LS6_gain l gain R 0 4}
+ LS6_gain 1
+ addUserKnob {6 LS6_gain_in_stops l "" -STARTLINE +INVISIBLE}
+ addUserKnob {41 LS6_multiply l multiply T Grade_LS6.multiply}
+ addUserKnob {41 LS6_offset l offset T Grade_LS6.add}
+ addUserKnob {41 LS6_gamma l gamma T Grade_LS6.gamma}
+ addUserKnob {41 LS6_saturation l saturation T Saturation_LS6.saturation}
+ addUserKnob {6 LS6_cc_disable l "disable cc" t "Turn off this light's grades." +STARTLINE}
+ addUserKnob {6 LS6_solo l solo t "Show only this light. Turns off any other solo." -STARTLINE}
+ addUserKnob {6 LS6_mute l mute t "Remove this light from the result." -STARTLINE}
+ addUserKnob {6 LS6_use_exposure l "use exposure" t "Turn the gain knob into exposure, in stops." -STARTLINE}
+ addUserKnob {20 LS6_group_end l "" -STARTLINE n -1}
+ addUserKnob {20 LS7_group l LS7 n 2}
+ addUserKnob {6 LS7_group_visible l "" -STARTLINE +INVISIBLE}
+ addUserKnob {19 LS7_gain l gain R 0 4}
+ LS7_gain 1
+ addUserKnob {6 LS7_gain_in_stops l "" -STARTLINE +INVISIBLE}
+ addUserKnob {41 LS7_multiply l multiply T Grade_LS7.multiply}
+ addUserKnob {41 LS7_offset l offset T Grade_LS7.add}
+ addUserKnob {41 LS7_gamma l gamma T Grade_LS7.gamma}
+ addUserKnob {41 LS7_saturation l saturation T Saturation_LS7.saturation}
+ addUserKnob {6 LS7_cc_disable l "disable cc" t "Turn off this light's grades." +STARTLINE}
+ addUserKnob {6 LS7_solo l solo t "Show only this light. Turns off any other solo." -STARTLINE}
+ addUserKnob {6 LS7_mute l mute t "Remove this light from the result." -STARTLINE}
+ addUserKnob {6 LS7_use_exposure l "use exposure" t "Turn the gain knob into exposure, in stops." -STARTLINE}
+ addUserKnob {20 LS7_group_end l "" -STARTLINE n -1}
+ addUserKnob {20 LS8_group l LS8 n 2}
+ addUserKnob {6 LS8_group_visible l "" -STARTLINE +INVISIBLE}
+ addUserKnob {19 LS8_gain l gain R 0 4}
+ LS8_gain 1
+ addUserKnob {6 LS8_gain_in_stops l "" -STARTLINE +INVISIBLE}
+ addUserKnob {41 LS8_multiply l multiply T Grade_LS8.multiply}
+ addUserKnob {41 LS8_offset l offset T Grade_LS8.add}
+ addUserKnob {41 LS8_gamma l gamma T Grade_LS8.gamma}
+ addUserKnob {41 LS8_saturation l saturation T Saturation_LS8.saturation}
+ addUserKnob {6 LS8_cc_disable l "disable cc" t "Turn off this light's grades." +STARTLINE}
+ addUserKnob {6 LS8_solo l solo t "Show only this light. Turns off any other solo." -STARTLINE}
+ addUserKnob {6 LS8_mute l mute t "Remove this light from the result." -STARTLINE}
+ addUserKnob {6 LS8_use_exposure l "use exposure" t "Turn the gain knob into exposure, in stops." -STARTLINE}
+ addUserKnob {20 LS8_group_end l "" -STARTLINE n -1}
+ addUserKnob {20 LS9_group l LS9 n 2}
+ addUserKnob {6 LS9_group_visible l "" -STARTLINE +INVISIBLE}
+ addUserKnob {19 LS9_gain l gain R 0 4}
+ LS9_gain 1
+ addUserKnob {6 LS9_gain_in_stops l "" -STARTLINE +INVISIBLE}
+ addUserKnob {41 LS9_multiply l multiply T Grade_LS9.multiply}
+ addUserKnob {41 LS9_offset l offset T Grade_LS9.add}
+ addUserKnob {41 LS9_gamma l gamma T Grade_LS9.gamma}
+ addUserKnob {41 LS9_saturation l saturation T Saturation_LS9.saturation}
+ addUserKnob {6 LS9_cc_disable l "disable cc" t "Turn off this light's grades." +STARTLINE}
+ addUserKnob {6 LS9_solo l solo t "Show only this light. Turns off any other solo." -STARTLINE}
+ addUserKnob {6 LS9_mute l mute t "Remove this light from the result." -STARTLINE}
+ addUserKnob {6 LS9_use_exposure l "use exposure" t "Turn the gain knob into exposure, in stops." -STARTLINE}
+ addUserKnob {20 LS9_group_end l "" -STARTLINE n -1}
+ addUserKnob {20 LS10_group l LS10 n 2}
+ addUserKnob {6 LS10_group_visible l "" -STARTLINE +INVISIBLE}
+ addUserKnob {19 LS10_gain l gain R 0 4}
+ LS10_gain 1
+ addUserKnob {6 LS10_gain_in_stops l "" -STARTLINE +INVISIBLE}
+ addUserKnob {41 LS10_multiply l multiply T Grade_LS10.multiply}
+ addUserKnob {41 LS10_offset l offset T Grade_LS10.add}
+ addUserKnob {41 LS10_gamma l gamma T Grade_LS10.gamma}
+ addUserKnob {41 LS10_saturation l saturation T Saturation_LS10.saturation}
+ addUserKnob {6 LS10_cc_disable l "disable cc" t "Turn off this light's grades." +STARTLINE}
+ addUserKnob {6 LS10_solo l solo t "Show only this light. Turns off any other solo." -STARTLINE}
+ addUserKnob {6 LS10_mute l mute t "Remove this light from the result." -STARTLINE}
+ addUserKnob {6 LS10_use_exposure l "use exposure" t "Turn the gain knob into exposure, in stops." -STARTLINE}
+ addUserKnob {20 LS10_group_end l "" -STARTLINE n -1}
+ addUserKnob {20 LS11_group l LS11 n 2}
+ addUserKnob {6 LS11_group_visible l "" -STARTLINE +INVISIBLE}
+ addUserKnob {19 LS11_gain l gain R 0 4}
+ LS11_gain 1
+ addUserKnob {6 LS11_gain_in_stops l "" -STARTLINE +INVISIBLE}
+ addUserKnob {41 LS11_multiply l multiply T Grade_LS11.multiply}
+ addUserKnob {41 LS11_offset l offset T Grade_LS11.add}
+ addUserKnob {41 LS11_gamma l gamma T Grade_LS11.gamma}
+ addUserKnob {41 LS11_saturation l saturation T Saturation_LS11.saturation}
+ addUserKnob {6 LS11_cc_disable l "disable cc" t "Turn off this light's grades." +STARTLINE}
+ addUserKnob {6 LS11_solo l solo t "Show only this light. Turns off any other solo." -STARTLINE}
+ addUserKnob {6 LS11_mute l mute t "Remove this light from the result." -STARTLINE}
+ addUserKnob {6 LS11_use_exposure l "use exposure" t "Turn the gain knob into exposure, in stops." -STARTLINE}
+ addUserKnob {20 LS11_group_end l "" -STARTLINE n -1}
+ addUserKnob {20 LS12_group l LS12 n 2}
+ addUserKnob {6 LS12_group_visible l "" -STARTLINE +INVISIBLE}
+ addUserKnob {19 LS12_gain l gain R 0 4}
+ LS12_gain 1
+ addUserKnob {6 LS12_gain_in_stops l "" -STARTLINE +INVISIBLE}
+ addUserKnob {41 LS12_multiply l multiply T Grade_LS12.multiply}
+ addUserKnob {41 LS12_offset l offset T Grade_LS12.add}
+ addUserKnob {41 LS12_gamma l gamma T Grade_LS12.gamma}
+ addUserKnob {41 LS12_saturation l saturation T Saturation_LS12.saturation}
+ addUserKnob {6 LS12_cc_disable l "disable cc" t "Turn off this light's grades." +STARTLINE}
+ addUserKnob {6 LS12_solo l solo t "Show only this light. Turns off any other solo." -STARTLINE}
+ addUserKnob {6 LS12_mute l mute t "Remove this light from the result." -STARTLINE}
+ addUserKnob {6 LS12_use_exposure l "use exposure" t "Turn the gain knob into exposure, in stops." -STARTLINE}
+ addUserKnob {20 LS12_group_end l "" -STARTLINE n -1}
+ addUserKnob {20 LS13_group l LS13 n 2}
+ addUserKnob {6 LS13_group_visible l "" -STARTLINE +INVISIBLE}
+ addUserKnob {19 LS13_gain l gain R 0 4}
+ LS13_gain 1
+ addUserKnob {6 LS13_gain_in_stops l "" -STARTLINE +INVISIBLE}
+ addUserKnob {41 LS13_multiply l multiply T Grade_LS13.multiply}
+ addUserKnob {41 LS13_offset l offset T Grade_LS13.add}
+ addUserKnob {41 LS13_gamma l gamma T Grade_LS13.gamma}
+ addUserKnob {41 LS13_saturation l saturation T Saturation_LS13.saturation}
+ addUserKnob {6 LS13_cc_disable l "disable cc" t "Turn off this light's grades." +STARTLINE}
+ addUserKnob {6 LS13_solo l solo t "Show only this light. Turns off any other solo." -STARTLINE}
+ addUserKnob {6 LS13_mute l mute t "Remove this light from the result." -STARTLINE}
+ addUserKnob {6 LS13_use_exposure l "use exposure" t "Turn the gain knob into exposure, in stops." -STARTLINE}
+ addUserKnob {20 LS13_group_end l "" -STARTLINE n -1}
+ addUserKnob {20 LS14_group l LS14 n 2}
+ addUserKnob {6 LS14_group_visible l "" -STARTLINE +INVISIBLE}
+ addUserKnob {19 LS14_gain l gain R 0 4}
+ LS14_gain 1
+ addUserKnob {6 LS14_gain_in_stops l "" -STARTLINE +INVISIBLE}
+ addUserKnob {41 LS14_multiply l multiply T Grade_LS14.multiply}
+ addUserKnob {41 LS14_offset l offset T Grade_LS14.add}
+ addUserKnob {41 LS14_gamma l gamma T Grade_LS14.gamma}
+ addUserKnob {41 LS14_saturation l saturation T Saturation_LS14.saturation}
+ addUserKnob {6 LS14_cc_disable l "disable cc" t "Turn off this light's grades." +STARTLINE}
+ addUserKnob {6 LS14_solo l solo t "Show only this light. Turns off any other solo." -STARTLINE}
+ addUserKnob {6 LS14_mute l mute t "Remove this light from the result." -STARTLINE}
+ addUserKnob {6 LS14_use_exposure l "use exposure" t "Turn the gain knob into exposure, in stops." -STARTLINE}
+ addUserKnob {20 LS14_group_end l "" -STARTLINE n -1}
+ addUserKnob {20 LS15_group l LS15 n 2}
+ addUserKnob {6 LS15_group_visible l "" -STARTLINE +INVISIBLE}
+ addUserKnob {19 LS15_gain l gain R 0 4}
+ LS15_gain 1
+ addUserKnob {6 LS15_gain_in_stops l "" -STARTLINE +INVISIBLE}
+ addUserKnob {41 LS15_multiply l multiply T Grade_LS15.multiply}
+ addUserKnob {41 LS15_offset l offset T Grade_LS15.add}
+ addUserKnob {41 LS15_gamma l gamma T Grade_LS15.gamma}
+ addUserKnob {41 LS15_saturation l saturation T Saturation_LS15.saturation}
+ addUserKnob {6 LS15_cc_disable l "disable cc" t "Turn off this light's grades." +STARTLINE}
+ addUserKnob {6 LS15_solo l solo t "Show only this light. Turns off any other solo." -STARTLINE}
+ addUserKnob {6 LS15_mute l mute t "Remove this light from the result." -STARTLINE}
+ addUserKnob {6 LS15_use_exposure l "use exposure" t "Turn the gain knob into exposure, in stops." -STARTLINE}
+ addUserKnob {20 LS15_group_end l "" -STARTLINE n -1}
+ addUserKnob {20 LS16_group l LS16 n 2}
+ addUserKnob {6 LS16_group_visible l "" -STARTLINE +INVISIBLE}
+ addUserKnob {19 LS16_gain l gain R 0 4}
+ LS16_gain 1
+ addUserKnob {6 LS16_gain_in_stops l "" -STARTLINE +INVISIBLE}
+ addUserKnob {41 LS16_multiply l multiply T Grade_LS16.multiply}
+ addUserKnob {41 LS16_offset l offset T Grade_LS16.add}
+ addUserKnob {41 LS16_gamma l gamma T Grade_LS16.gamma}
+ addUserKnob {41 LS16_saturation l saturation T Saturation_LS16.saturation}
+ addUserKnob {6 LS16_cc_disable l "disable cc" t "Turn off this light's grades." +STARTLINE}
+ addUserKnob {6 LS16_solo l solo t "Show only this light. Turns off any other solo." -STARTLINE}
+ addUserKnob {6 LS16_mute l mute t "Remove this light from the result." -STARTLINE}
+ addUserKnob {6 LS16_use_exposure l "use exposure" t "Turn the gain knob into exposure, in stops." -STARTLINE}
+ addUserKnob {20 LS16_group_end l "" -STARTLINE n -1}
+ addUserKnob {20 LS17_group l LS17 n 2}
+ addUserKnob {6 LS17_group_visible l "" -STARTLINE +INVISIBLE}
+ addUserKnob {19 LS17_gain l gain R 0 4}
+ LS17_gain 1
+ addUserKnob {6 LS17_gain_in_stops l "" -STARTLINE +INVISIBLE}
+ addUserKnob {41 LS17_multiply l multiply T Grade_LS17.multiply}
+ addUserKnob {41 LS17_offset l offset T Grade_LS17.add}
+ addUserKnob {41 LS17_gamma l gamma T Grade_LS17.gamma}
+ addUserKnob {41 LS17_saturation l saturation T Saturation_LS17.saturation}
+ addUserKnob {6 LS17_cc_disable l "disable cc" t "Turn off this light's grades." +STARTLINE}
+ addUserKnob {6 LS17_solo l solo t "Show only this light. Turns off any other solo." -STARTLINE}
+ addUserKnob {6 LS17_mute l mute t "Remove this light from the result." -STARTLINE}
+ addUserKnob {6 LS17_use_exposure l "use exposure" t "Turn the gain knob into exposure, in stops." -STARTLINE}
+ addUserKnob {20 LS17_group_end l "" -STARTLINE n -1}
+ addUserKnob {20 LS18_group l LS18 n 2}
+ addUserKnob {6 LS18_group_visible l "" -STARTLINE +INVISIBLE}
+ addUserKnob {19 LS18_gain l gain R 0 4}
+ LS18_gain 1
+ addUserKnob {6 LS18_gain_in_stops l "" -STARTLINE +INVISIBLE}
+ addUserKnob {41 LS18_multiply l multiply T Grade_LS18.multiply}
+ addUserKnob {41 LS18_offset l offset T Grade_LS18.add}
+ addUserKnob {41 LS18_gamma l gamma T Grade_LS18.gamma}
+ addUserKnob {41 LS18_saturation l saturation T Saturation_LS18.saturation}
+ addUserKnob {6 LS18_cc_disable l "disable cc" t "Turn off this light's grades." +STARTLINE}
+ addUserKnob {6 LS18_solo l solo t "Show only this light. Turns off any other solo." -STARTLINE}
+ addUserKnob {6 LS18_mute l mute t "Remove this light from the result." -STARTLINE}
+ addUserKnob {6 LS18_use_exposure l "use exposure" t "Turn the gain knob into exposure, in stops." -STARTLINE}
+ addUserKnob {20 LS18_group_end l "" -STARTLINE n -1}
+ addUserKnob {20 LS19_group l LS19 n 2}
+ addUserKnob {6 LS19_group_visible l "" -STARTLINE +INVISIBLE}
+ addUserKnob {19 LS19_gain l gain R 0 4}
+ LS19_gain 1
+ addUserKnob {6 LS19_gain_in_stops l "" -STARTLINE +INVISIBLE}
+ addUserKnob {41 LS19_multiply l multiply T Grade_LS19.multiply}
+ addUserKnob {41 LS19_offset l offset T Grade_LS19.add}
+ addUserKnob {41 LS19_gamma l gamma T Grade_LS19.gamma}
+ addUserKnob {41 LS19_saturation l saturation T Saturation_LS19.saturation}
+ addUserKnob {6 LS19_cc_disable l "disable cc" t "Turn off this light's grades." +STARTLINE}
+ addUserKnob {6 LS19_solo l solo t "Show only this light. Turns off any other solo." -STARTLINE}
+ addUserKnob {6 LS19_mute l mute t "Remove this light from the result." -STARTLINE}
+ addUserKnob {6 LS19_use_exposure l "use exposure" t "Turn the gain knob into exposure, in stops." -STARTLINE}
+ addUserKnob {20 LS19_group_end l "" -STARTLINE n -1}
+ addUserKnob {20 nmix_advanced l Advanced}
+ addUserKnob {22 nmix_add_new_lights l "Add new lights" t "Add the lights this node is missing." +HIDDEN T "import nuke\nimport nmix.create\nfrom nmix.context import run_deferred\nrun_deferred(nmix.create.add_new_lights, nuke.thisNode())" +STARTLINE}
+ addUserKnob {22 nmix_update_lights l "Update lights..." t "Choose which input layers to use." T "import nuke\nimport nmix.create\nfrom nmix.context import run_deferred\nrun_deferred(nmix.create.update_lights, nuke.thisNode())" +STARTLINE}
+ addUserKnob {22 nmix_add_lights l "Add lights..." t "Add the next unused LS numbers." -STARTLINE T "import nuke\nimport nmix.create\nfrom nmix.context import run_deferred\nrun_deferred(nmix.create.add_lights, nuke.thisNode())"}
+ addUserKnob {22 nmix_remove_lights l "Remove lights..." t "Choose which lights to delete." -STARTLINE T "import nuke\nimport nmix.create\nfrom nmix.context import run_deferred\nrun_deferred(nmix.create.remove_lights, nuke.thisNode())"}
+ addUserKnob {26 nmix_divider l "" +STARTLINE}
+ addUserKnob {2 nmix_grade_file l "export file" t "JSON file to export to or import from. Leave it empty to be asked."}
+ addUserKnob {22 nmix_export_grades l Export t "Save the grades and switches of every light." T "import nuke\nimport nmix.create\nfrom nmix.context import run_deferred\nrun_deferred(nmix.create.export_grades, nuke.thisNode())" +STARTLINE}
+ addUserKnob {22 nmix_import_grades l Import t "Apply a file to the lights with the same name." -STARTLINE T "import nuke\nimport nmix.create\nfrom nmix.context import run_deferred\nrun_deferred(nmix.create.import_grades, nuke.thisNode())"}
+}
+ BackdropNode {
+  inputs 0
+  name Backdrop_LS0
+  tile_color 0x262e36ff
+  label LS0
+  note_font_size 24
+  xpos 350
+  ypos 130
+  bdwidth 480
+  bdheight 1505
+ }
+ BackdropNode {
+  inputs 0
+  name Backdrop_LS1
+  tile_color 0x262e36ff
+  label LS1
+  note_font_size 24
+  xpos 900
+  ypos 130
+  bdwidth 480
+  bdheight 1555
+ }
+ BackdropNode {
+  inputs 0
+  name Backdrop_LS10
+  tile_color 0x262e36ff
+  label LS10
+  note_font_size 24
+  xpos 5850
+  ypos 130
+  bdwidth 480
+  bdheight 2005
+ }
+ BackdropNode {
+  inputs 0
+  name Backdrop_LS11
+  tile_color 0x262e36ff
+  label LS11
+  note_font_size 24
+  xpos 6400
+  ypos 130
+  bdwidth 480
+  bdheight 2055
+ }
+ BackdropNode {
+  inputs 0
+  name Backdrop_LS12
+  tile_color 0x262e36ff
+  label LS12
+  note_font_size 24
+  xpos 6950
+  ypos 130
+  bdwidth 480
+  bdheight 2105
+ }
+ BackdropNode {
+  inputs 0
+  name Backdrop_LS13
+  tile_color 0x262e36ff
+  label LS13
+  note_font_size 24
+  xpos 7500
+  ypos 130
+  bdwidth 480
+  bdheight 2155
+ }
+ BackdropNode {
+  inputs 0
+  name Backdrop_LS14
+  tile_color 0x262e36ff
+  label LS14
+  note_font_size 24
+  xpos 8050
+  ypos 130
+  bdwidth 480
+  bdheight 2205
+ }
+ BackdropNode {
+  inputs 0
+  name Backdrop_LS15
+  tile_color 0x262e36ff
+  label LS15
+  note_font_size 24
+  xpos 8600
+  ypos 130
+  bdwidth 480
+  bdheight 2255
+ }
+ BackdropNode {
+  inputs 0
+  name Backdrop_LS16
+  tile_color 0x262e36ff
+  label LS16
+  note_font_size 24
+  xpos 9150
+  ypos 130
+  bdwidth 480
+  bdheight 2305
+ }
+ BackdropNode {
+  inputs 0
+  name Backdrop_LS17
+  tile_color 0x262e36ff
+  label LS17
+  note_font_size 24
+  xpos 9700
+  ypos 130
+  bdwidth 480
+  bdheight 2355
+ }
+ BackdropNode {
+  inputs 0
+  name Backdrop_LS18
+  tile_color 0x262e36ff
+  label LS18
+  note_font_size 24
+  xpos 10250
+  ypos 130
+  bdwidth 480
+  bdheight 2405
+ }
+ BackdropNode {
+  inputs 0
+  name Backdrop_LS19
+  tile_color 0x262e36ff
+  label LS19
+  note_font_size 24
+  xpos 10800
+  ypos 130
+  bdwidth 480
+  bdheight 2455
+ }
+ BackdropNode {
+  inputs 0
+  name Backdrop_LS2
+  tile_color 0x262e36ff
+  label LS2
+  note_font_size 24
+  xpos 1450
+  ypos 130
+  bdwidth 480
+  bdheight 1605
+ }
+ BackdropNode {
+  inputs 0
+  name Backdrop_LS3
+  tile_color 0x262e36ff
+  label LS3
+  note_font_size 24
+  xpos 2000
+  ypos 130
+  bdwidth 480
+  bdheight 1655
+ }
+ BackdropNode {
+  inputs 0
+  name Backdrop_LS4
+  tile_color 0x262e36ff
+  label LS4
+  note_font_size 24
+  xpos 2550
+  ypos 130
+  bdwidth 480
+  bdheight 1705
+ }
+ BackdropNode {
+  inputs 0
+  name Backdrop_LS5
+  tile_color 0x262e36ff
+  label LS5
+  note_font_size 24
+  xpos 3100
+  ypos 130
+  bdwidth 480
+  bdheight 1755
+ }
+ BackdropNode {
+  inputs 0
+  name Backdrop_LS6
+  tile_color 0x262e36ff
+  label LS6
+  note_font_size 24
+  xpos 3650
+  ypos 130
+  bdwidth 480
+  bdheight 1805
+ }
+ BackdropNode {
+  inputs 0
+  name Backdrop_LS7
+  tile_color 0x262e36ff
+  label LS7
+  note_font_size 24
+  xpos 4200
+  ypos 130
+  bdwidth 480
+  bdheight 1855
+ }
+ BackdropNode {
+  inputs 0
+  name Backdrop_LS8
+  tile_color 0x262e36ff
+  label LS8
+  note_font_size 24
+  xpos 4750
+  ypos 130
+  bdwidth 480
+  bdheight 1905
+ }
+ BackdropNode {
+  inputs 0
+  name Backdrop_LS9
+  tile_color 0x262e36ff
+  label LS9
+  note_font_size 24
+  xpos 5300
+  ypos 130
+  bdwidth 480
+  bdheight 1955
+ }
+ Input {
+  inputs 0
+  name Input1
+  tile_color 0xff
+  xpos 0
+ }
+ Unpremult {
+  channels all
+  name Unpremult1
+  tile_color 0xff
+  xpos 0
+  ypos 100
+ }
+ Dot {
+  name Trunk_nmix_input
+  tile_color 0xff
+  xpos 34
+  ypos 203
+ }
+set N59ebed00 [stack 0]
+push $N59ebed00
+ Dot {
+  name Trunk_LS0
+  tile_color 0xff
+  xpos 584
+  ypos 203
+ }
+set N59ebfa80 [stack 0]
+ Dot {
+  name Trunk_LS1
+  tile_color 0xff
+  xpos 1134
+  ypos 203
+ }
+set N59fb2d80 [stack 0]
+ Dot {
+  name Trunk_LS2
+  tile_color 0xff
+  xpos 1684
+  ypos 203
+ }
+set N59fb3f80 [stack 0]
+ Dot {
+  name Trunk_LS3
+  tile_color 0xff
+  xpos 2234
+  ypos 203
+ }
+set N59fb5180 [stack 0]
+ Dot {
+  name Trunk_LS4
+  tile_color 0xff
+  xpos 2784
+  ypos 203
+ }
+set N5a098480 [stack 0]
+ Dot {
+  name Trunk_LS5
+  tile_color 0xff
+  xpos 3334
+  ypos 203
+ }
+set N5a099680 [stack 0]
+ Dot {
+  name Trunk_LS6
+  tile_color 0xff
+  xpos 3884
+  ypos 203
+ }
+set N5a09a880 [stack 0]
+ Dot {
+  name Trunk_LS7
+  tile_color 0xff
+  xpos 4434
+  ypos 203
+ }
+set N5a09ba80 [stack 0]
+ Dot {
+  name Trunk_LS8
+  tile_color 0xff
+  xpos 4984
+  ypos 203
+ }
+set N5a18cd80 [stack 0]
+ Dot {
+  name Trunk_LS9
+  tile_color 0xff
+  xpos 5534
+  ypos 203
+ }
+set N5a18df80 [stack 0]
+ Dot {
+  name Trunk_LS10
+  tile_color 0xff
+  xpos 6084
+  ypos 203
+ }
+set N5a18f180 [stack 0]
+ Dot {
+  name Trunk_LS11
+  tile_color 0xff
+  xpos 6634
+  ypos 203
+ }
+set N5a274480 [stack 0]
+ Dot {
+  name Trunk_LS12
+  tile_color 0xff
+  xpos 7184
+  ypos 203
+ }
+set N5a275680 [stack 0]
+ Dot {
+  name Trunk_LS13
+  tile_color 0xff
+  xpos 7734
+  ypos 203
+ }
+set N5a276880 [stack 0]
+ Dot {
+  name Trunk_LS14
+  tile_color 0xff
+  xpos 8284
+  ypos 203
+ }
+set N5a277a80 [stack 0]
+ Dot {
+  name Trunk_LS15
+  tile_color 0xff
+  xpos 8834
+  ypos 203
+ }
+set N5a366d80 [stack 0]
+ Dot {
+  name Trunk_LS16
+  tile_color 0xff
+  xpos 9384
+  ypos 203
+ }
+set N5a367f80 [stack 0]
+ Dot {
+  name Trunk_LS17
+  tile_color 0xff
+  xpos 9934
+  ypos 203
+ }
+set N5a369180 [stack 0]
+ Dot {
+  name Trunk_LS18
+  tile_color 0xff
+  xpos 10484
+  ypos 203
+ }
+set N5a452480 [stack 0]
+ Dot {
+  name Trunk_LS19
+  tile_color 0xff
+  xpos 11034
+  ypos 203
+ }
+add_layer {LS19 LS19.red LS19.green LS19.blue}
+ Shuffle2 {
+  fromInput1 {
+   {0}
+   B
+  }
+  in1 LS19
+  fromInput2 {
+   {0}
+   B
+  }
+  mappings "4 LS19.red 0 0 rgba.red 0 0 LS19.green 0 1 rgba.green 0 1 LS19.blue 0 2 rgba.blue 0 2 black -1 -1 rgba.alpha 0 3"
+  name Shuffle2_LS19
+  tile_color 0xff
+  xpos 11000
+  ypos 225
+ }
+ Grade {
+  white {{"parent.LS19_use_exposure ? pow(2, parent.LS19_gain.r) : parent.LS19_gain.r"} {"parent.LS19_use_exposure ? pow(2, parent.LS19_gain.g) : parent.LS19_gain.g"} {"parent.LS19_use_exposure ? pow(2, parent.LS19_gain.b) : parent.LS19_gain.b"} {"parent.LS19_use_exposure ? pow(2, parent.LS19_gain.a) : parent.LS19_gain.a"}}
+  name Grade_LS19
+  knobChanged "try:\n    from nmix.callbacks import knob_changed\nexcept ImportError:\n    pass\nelse:\n    knob_changed()\n"
+  tile_color 0xff
+  xpos 11000
+  ypos 250
+  disable {{parent.LS19_cc_disable}}
+ }
+ Saturation {
+  name Saturation_LS19
+  knobChanged "try:\n    from nmix.callbacks import knob_changed\nexcept ImportError:\n    pass\nelse:\n    knob_changed()\n"
+  tile_color 0xff
+  xpos 11000
+  ypos 275
+  disable {{parent.LS19_cc_disable}}
+ }
+ Dot {
+  name MergeDot_LS19
+  tile_color 0xff
+  xpos 11034
+  ypos 2503
+ }
+set N5a453b00 [stack 0]
+ Dot {
+  name ShuffleDot_LS19
+  tile_color 0xff
+  xpos 11034
+  ypos 2528
+ }
+push $N5a453b00
+push $N5a452480
+add_layer {LS18 LS18.red LS18.green LS18.blue}
+ Shuffle2 {
+  fromInput1 {
+   {0}
+   B
+  }
+  in1 LS18
+  fromInput2 {
+   {0}
+   B
+  }
+  mappings "4 LS18.red 0 0 rgba.red 0 0 LS18.green 0 1 rgba.green 0 1 LS18.blue 0 2 rgba.blue 0 2 black -1 -1 rgba.alpha 0 3"
+  name Shuffle2_LS18
+  tile_color 0xff
+  xpos 10450
+  ypos 225
+ }
+ Grade {
+  white {{"parent.LS18_use_exposure ? pow(2, parent.LS18_gain.r) : parent.LS18_gain.r"} {"parent.LS18_use_exposure ? pow(2, parent.LS18_gain.g) : parent.LS18_gain.g"} {"parent.LS18_use_exposure ? pow(2, parent.LS18_gain.b) : parent.LS18_gain.b"} {"parent.LS18_use_exposure ? pow(2, parent.LS18_gain.a) : parent.LS18_gain.a"}}
+  name Grade_LS18
+  knobChanged "try:\n    from nmix.callbacks import knob_changed\nexcept ImportError:\n    pass\nelse:\n    knob_changed()\n"
+  tile_color 0xff
+  xpos 10450
+  ypos 250
+  disable {{parent.LS18_cc_disable}}
+ }
+ Saturation {
+  name Saturation_LS18
+  knobChanged "try:\n    from nmix.callbacks import knob_changed\nexcept ImportError:\n    pass\nelse:\n    knob_changed()\n"
+  tile_color 0xff
+  xpos 10450
+  ypos 275
+  disable {{parent.LS18_cc_disable}}
+ }
+ Dot {
+  name MergeDot_LS18
+  tile_color 0xff
+  xpos 10484
+  ypos 2453
+ }
+set N5a452900 [stack 0]
+ Dot {
+  name ShuffleDot_LS18
+  tile_color 0xff
+  xpos 10484
+  ypos 2478
+ }
+push $N5a452900
+push $N5a369180
+add_layer {LS17 LS17.red LS17.green LS17.blue}
+ Shuffle2 {
+  fromInput1 {
+   {0}
+   B
+  }
+  in1 LS17
+  fromInput2 {
+   {0}
+   B
+  }
+  mappings "4 LS17.red 0 0 rgba.red 0 0 LS17.green 0 1 rgba.green 0 1 LS17.blue 0 2 rgba.blue 0 2 black -1 -1 rgba.alpha 0 3"
+  name Shuffle2_LS17
+  tile_color 0xff
+  xpos 9900
+  ypos 225
+ }
+ Grade {
+  white {{"parent.LS17_use_exposure ? pow(2, parent.LS17_gain.r) : parent.LS17_gain.r"} {"parent.LS17_use_exposure ? pow(2, parent.LS17_gain.g) : parent.LS17_gain.g"} {"parent.LS17_use_exposure ? pow(2, parent.LS17_gain.b) : parent.LS17_gain.b"} {"parent.LS17_use_exposure ? pow(2, parent.LS17_gain.a) : parent.LS17_gain.a"}}
+  name Grade_LS17
+  knobChanged "try:\n    from nmix.callbacks import knob_changed\nexcept ImportError:\n    pass\nelse:\n    knob_changed()\n"
+  tile_color 0xff
+  xpos 9900
+  ypos 250
+  disable {{parent.LS17_cc_disable}}
+ }
+ Saturation {
+  name Saturation_LS17
+  knobChanged "try:\n    from nmix.callbacks import knob_changed\nexcept ImportError:\n    pass\nelse:\n    knob_changed()\n"
+  tile_color 0xff
+  xpos 9900
+  ypos 275
+  disable {{parent.LS17_cc_disable}}
+ }
+ Dot {
+  name MergeDot_LS17
+  tile_color 0xff
+  xpos 9934
+  ypos 2403
+ }
+set N5a369600 [stack 0]
+ Dot {
+  name ShuffleDot_LS17
+  tile_color 0xff
+  xpos 9934
+  ypos 2428
+ }
+push $N5a369600
+push $N5a367f80
+add_layer {LS16 LS16.red LS16.green LS16.blue}
+ Shuffle2 {
+  fromInput1 {
+   {0}
+   B
+  }
+  in1 LS16
+  fromInput2 {
+   {0}
+   B
+  }
+  mappings "4 LS16.red 0 0 rgba.red 0 0 LS16.green 0 1 rgba.green 0 1 LS16.blue 0 2 rgba.blue 0 2 black -1 -1 rgba.alpha 0 3"
+  name Shuffle2_LS16
+  tile_color 0xff
+  xpos 9350
+  ypos 225
+ }
+ Grade {
+  white {{"parent.LS16_use_exposure ? pow(2, parent.LS16_gain.r) : parent.LS16_gain.r"} {"parent.LS16_use_exposure ? pow(2, parent.LS16_gain.g) : parent.LS16_gain.g"} {"parent.LS16_use_exposure ? pow(2, parent.LS16_gain.b) : parent.LS16_gain.b"} {"parent.LS16_use_exposure ? pow(2, parent.LS16_gain.a) : parent.LS16_gain.a"}}
+  name Grade_LS16
+  knobChanged "try:\n    from nmix.callbacks import knob_changed\nexcept ImportError:\n    pass\nelse:\n    knob_changed()\n"
+  tile_color 0xff
+  xpos 9350
+  ypos 250
+  disable {{parent.LS16_cc_disable}}
+ }
+ Saturation {
+  name Saturation_LS16
+  knobChanged "try:\n    from nmix.callbacks import knob_changed\nexcept ImportError:\n    pass\nelse:\n    knob_changed()\n"
+  tile_color 0xff
+  xpos 9350
+  ypos 275
+  disable {{parent.LS16_cc_disable}}
+ }
+ Dot {
+  name MergeDot_LS16
+  tile_color 0xff
+  xpos 9384
+  ypos 2353
+ }
+set N5a368400 [stack 0]
+ Dot {
+  name ShuffleDot_LS16
+  tile_color 0xff
+  xpos 9384
+  ypos 2378
+ }
+push $N5a368400
+push $N5a366d80
+add_layer {LS15 LS15.red LS15.green LS15.blue}
+ Shuffle2 {
+  fromInput1 {
+   {0}
+   B
+  }
+  in1 LS15
+  fromInput2 {
+   {0}
+   B
+  }
+  mappings "4 LS15.red 0 0 rgba.red 0 0 LS15.green 0 1 rgba.green 0 1 LS15.blue 0 2 rgba.blue 0 2 black -1 -1 rgba.alpha 0 3"
+  name Shuffle2_LS15
+  tile_color 0xff
+  xpos 8800
+  ypos 225
+ }
+ Grade {
+  white {{"parent.LS15_use_exposure ? pow(2, parent.LS15_gain.r) : parent.LS15_gain.r"} {"parent.LS15_use_exposure ? pow(2, parent.LS15_gain.g) : parent.LS15_gain.g"} {"parent.LS15_use_exposure ? pow(2, parent.LS15_gain.b) : parent.LS15_gain.b"} {"parent.LS15_use_exposure ? pow(2, parent.LS15_gain.a) : parent.LS15_gain.a"}}
+  name Grade_LS15
+  knobChanged "try:\n    from nmix.callbacks import knob_changed\nexcept ImportError:\n    pass\nelse:\n    knob_changed()\n"
+  tile_color 0xff
+  xpos 8800
+  ypos 250
+  disable {{parent.LS15_cc_disable}}
+ }
+ Saturation {
+  name Saturation_LS15
+  knobChanged "try:\n    from nmix.callbacks import knob_changed\nexcept ImportError:\n    pass\nelse:\n    knob_changed()\n"
+  tile_color 0xff
+  xpos 8800
+  ypos 275
+  disable {{parent.LS15_cc_disable}}
+ }
+ Dot {
+  name MergeDot_LS15
+  tile_color 0xff
+  xpos 8834
+  ypos 2303
+ }
+set N5a367200 [stack 0]
+ Dot {
+  name ShuffleDot_LS15
+  tile_color 0xff
+  xpos 8834
+  ypos 2328
+ }
+push $N5a367200
+push $N5a277a80
+add_layer {LS14 LS14.red LS14.green LS14.blue}
+ Shuffle2 {
+  fromInput1 {
+   {0}
+   B
+  }
+  in1 LS14
+  fromInput2 {
+   {0}
+   B
+  }
+  mappings "4 LS14.red 0 0 rgba.red 0 0 LS14.green 0 1 rgba.green 0 1 LS14.blue 0 2 rgba.blue 0 2 black -1 -1 rgba.alpha 0 3"
+  name Shuffle2_LS14
+  tile_color 0xff
+  xpos 8250
+  ypos 225
+ }
+ Grade {
+  white {{"parent.LS14_use_exposure ? pow(2, parent.LS14_gain.r) : parent.LS14_gain.r"} {"parent.LS14_use_exposure ? pow(2, parent.LS14_gain.g) : parent.LS14_gain.g"} {"parent.LS14_use_exposure ? pow(2, parent.LS14_gain.b) : parent.LS14_gain.b"} {"parent.LS14_use_exposure ? pow(2, parent.LS14_gain.a) : parent.LS14_gain.a"}}
+  name Grade_LS14
+  knobChanged "try:\n    from nmix.callbacks import knob_changed\nexcept ImportError:\n    pass\nelse:\n    knob_changed()\n"
+  tile_color 0xff
+  xpos 8250
+  ypos 250
+  disable {{parent.LS14_cc_disable}}
+ }
+ Saturation {
+  name Saturation_LS14
+  knobChanged "try:\n    from nmix.callbacks import knob_changed\nexcept ImportError:\n    pass\nelse:\n    knob_changed()\n"
+  tile_color 0xff
+  xpos 8250
+  ypos 275
+  disable {{parent.LS14_cc_disable}}
+ }
+ Dot {
+  name MergeDot_LS14
+  tile_color 0xff
+  xpos 8284
+  ypos 2253
+ }
+set N5a366000 [stack 0]
+ Dot {
+  name ShuffleDot_LS14
+  tile_color 0xff
+  xpos 8284
+  ypos 2278
+ }
+push $N5a366000
+push $N5a276880
+add_layer {LS13 LS13.red LS13.green LS13.blue}
+ Shuffle2 {
+  fromInput1 {
+   {0}
+   B
+  }
+  in1 LS13
+  fromInput2 {
+   {0}
+   B
+  }
+  mappings "4 LS13.red 0 0 rgba.red 0 0 LS13.green 0 1 rgba.green 0 1 LS13.blue 0 2 rgba.blue 0 2 black -1 -1 rgba.alpha 0 3"
+  name Shuffle2_LS13
+  tile_color 0xff
+  xpos 7700
+  ypos 225
+ }
+ Grade {
+  white {{"parent.LS13_use_exposure ? pow(2, parent.LS13_gain.r) : parent.LS13_gain.r"} {"parent.LS13_use_exposure ? pow(2, parent.LS13_gain.g) : parent.LS13_gain.g"} {"parent.LS13_use_exposure ? pow(2, parent.LS13_gain.b) : parent.LS13_gain.b"} {"parent.LS13_use_exposure ? pow(2, parent.LS13_gain.a) : parent.LS13_gain.a"}}
+  name Grade_LS13
+  knobChanged "try:\n    from nmix.callbacks import knob_changed\nexcept ImportError:\n    pass\nelse:\n    knob_changed()\n"
+  tile_color 0xff
+  xpos 7700
+  ypos 250
+  disable {{parent.LS13_cc_disable}}
+ }
+ Saturation {
+  name Saturation_LS13
+  knobChanged "try:\n    from nmix.callbacks import knob_changed\nexcept ImportError:\n    pass\nelse:\n    knob_changed()\n"
+  tile_color 0xff
+  xpos 7700
+  ypos 275
+  disable {{parent.LS13_cc_disable}}
+ }
+ Dot {
+  name MergeDot_LS13
+  tile_color 0xff
+  xpos 7734
+  ypos 2203
+ }
+set N5a276d00 [stack 0]
+ Dot {
+  name ShuffleDot_LS13
+  tile_color 0xff
+  xpos 7734
+  ypos 2228
+ }
+push $N5a276d00
+push $N5a275680
+add_layer {LS12 LS12.red LS12.green LS12.blue}
+ Shuffle2 {
+  fromInput1 {
+   {0}
+   B
+  }
+  in1 LS12
+  fromInput2 {
+   {0}
+   B
+  }
+  mappings "4 LS12.red 0 0 rgba.red 0 0 LS12.green 0 1 rgba.green 0 1 LS12.blue 0 2 rgba.blue 0 2 black -1 -1 rgba.alpha 0 3"
+  name Shuffle2_LS12
+  tile_color 0xff
+  xpos 7150
+  ypos 225
+ }
+ Grade {
+  white {{"parent.LS12_use_exposure ? pow(2, parent.LS12_gain.r) : parent.LS12_gain.r"} {"parent.LS12_use_exposure ? pow(2, parent.LS12_gain.g) : parent.LS12_gain.g"} {"parent.LS12_use_exposure ? pow(2, parent.LS12_gain.b) : parent.LS12_gain.b"} {"parent.LS12_use_exposure ? pow(2, parent.LS12_gain.a) : parent.LS12_gain.a"}}
+  name Grade_LS12
+  knobChanged "try:\n    from nmix.callbacks import knob_changed\nexcept ImportError:\n    pass\nelse:\n    knob_changed()\n"
+  tile_color 0xff
+  xpos 7150
+  ypos 250
+  disable {{parent.LS12_cc_disable}}
+ }
+ Saturation {
+  name Saturation_LS12
+  knobChanged "try:\n    from nmix.callbacks import knob_changed\nexcept ImportError:\n    pass\nelse:\n    knob_changed()\n"
+  tile_color 0xff
+  xpos 7150
+  ypos 275
+  disable {{parent.LS12_cc_disable}}
+ }
+ Dot {
+  name MergeDot_LS12
+  tile_color 0xff
+  xpos 7184
+  ypos 2153
+ }
+set N5a275b00 [stack 0]
+ Dot {
+  name ShuffleDot_LS12
+  tile_color 0xff
+  xpos 7184
+  ypos 2178
+ }
+push $N5a275b00
+push $N5a274480
+add_layer {LS11 LS11.red LS11.green LS11.blue}
+ Shuffle2 {
+  fromInput1 {
+   {0}
+   B
+  }
+  in1 LS11
+  fromInput2 {
+   {0}
+   B
+  }
+  mappings "4 LS11.red 0 0 rgba.red 0 0 LS11.green 0 1 rgba.green 0 1 LS11.blue 0 2 rgba.blue 0 2 black -1 -1 rgba.alpha 0 3"
+  name Shuffle2_LS11
+  tile_color 0xff
+  xpos 6600
+  ypos 225
+ }
+ Grade {
+  white {{"parent.LS11_use_exposure ? pow(2, parent.LS11_gain.r) : parent.LS11_gain.r"} {"parent.LS11_use_exposure ? pow(2, parent.LS11_gain.g) : parent.LS11_gain.g"} {"parent.LS11_use_exposure ? pow(2, parent.LS11_gain.b) : parent.LS11_gain.b"} {"parent.LS11_use_exposure ? pow(2, parent.LS11_gain.a) : parent.LS11_gain.a"}}
+  name Grade_LS11
+  knobChanged "try:\n    from nmix.callbacks import knob_changed\nexcept ImportError:\n    pass\nelse:\n    knob_changed()\n"
+  tile_color 0xff
+  xpos 6600
+  ypos 250
+  disable {{parent.LS11_cc_disable}}
+ }
+ Saturation {
+  name Saturation_LS11
+  knobChanged "try:\n    from nmix.callbacks import knob_changed\nexcept ImportError:\n    pass\nelse:\n    knob_changed()\n"
+  tile_color 0xff
+  xpos 6600
+  ypos 275
+  disable {{parent.LS11_cc_disable}}
+ }
+ Dot {
+  name MergeDot_LS11
+  tile_color 0xff
+  xpos 6634
+  ypos 2103
+ }
+set N5a274900 [stack 0]
+ Dot {
+  name ShuffleDot_LS11
+  tile_color 0xff
+  xpos 6634
+  ypos 2128
+ }
+push $N5a274900
+push $N5a18f180
+add_layer {LS10 LS10.red LS10.green LS10.blue}
+ Shuffle2 {
+  fromInput1 {
+   {0}
+   B
+  }
+  in1 LS10
+  fromInput2 {
+   {0}
+   B
+  }
+  mappings "4 LS10.red 0 0 rgba.red 0 0 LS10.green 0 1 rgba.green 0 1 LS10.blue 0 2 rgba.blue 0 2 black -1 -1 rgba.alpha 0 3"
+  name Shuffle2_LS10
+  tile_color 0xff
+  xpos 6050
+  ypos 225
+ }
+ Grade {
+  white {{"parent.LS10_use_exposure ? pow(2, parent.LS10_gain.r) : parent.LS10_gain.r"} {"parent.LS10_use_exposure ? pow(2, parent.LS10_gain.g) : parent.LS10_gain.g"} {"parent.LS10_use_exposure ? pow(2, parent.LS10_gain.b) : parent.LS10_gain.b"} {"parent.LS10_use_exposure ? pow(2, parent.LS10_gain.a) : parent.LS10_gain.a"}}
+  name Grade_LS10
+  knobChanged "try:\n    from nmix.callbacks import knob_changed\nexcept ImportError:\n    pass\nelse:\n    knob_changed()\n"
+  tile_color 0xff
+  xpos 6050
+  ypos 250
+  disable {{parent.LS10_cc_disable}}
+ }
+ Saturation {
+  name Saturation_LS10
+  knobChanged "try:\n    from nmix.callbacks import knob_changed\nexcept ImportError:\n    pass\nelse:\n    knob_changed()\n"
+  tile_color 0xff
+  xpos 6050
+  ypos 275
+  disable {{parent.LS10_cc_disable}}
+ }
+ Dot {
+  name MergeDot_LS10
+  tile_color 0xff
+  xpos 6084
+  ypos 2053
+ }
+set N5a18f600 [stack 0]
+ Dot {
+  name ShuffleDot_LS10
+  tile_color 0xff
+  xpos 6084
+  ypos 2078
+ }
+push $N5a18f600
+push $N5a18df80
+add_layer {LS9 LS9.red LS9.green LS9.blue}
+ Shuffle2 {
+  fromInput1 {
+   {0}
+   B
+  }
+  in1 LS9
+  fromInput2 {
+   {0}
+   B
+  }
+  mappings "4 LS9.red 0 0 rgba.red 0 0 LS9.green 0 1 rgba.green 0 1 LS9.blue 0 2 rgba.blue 0 2 black -1 -1 rgba.alpha 0 3"
+  name Shuffle2_LS9
+  tile_color 0xff
+  xpos 5500
+  ypos 225
+ }
+ Grade {
+  white {{"parent.LS9_use_exposure ? pow(2, parent.LS9_gain.r) : parent.LS9_gain.r"} {"parent.LS9_use_exposure ? pow(2, parent.LS9_gain.g) : parent.LS9_gain.g"} {"parent.LS9_use_exposure ? pow(2, parent.LS9_gain.b) : parent.LS9_gain.b"} {"parent.LS9_use_exposure ? pow(2, parent.LS9_gain.a) : parent.LS9_gain.a"}}
+  name Grade_LS9
+  knobChanged "try:\n    from nmix.callbacks import knob_changed\nexcept ImportError:\n    pass\nelse:\n    knob_changed()\n"
+  tile_color 0xff
+  xpos 5500
+  ypos 250
+  disable {{parent.LS9_cc_disable}}
+ }
+ Saturation {
+  name Saturation_LS9
+  knobChanged "try:\n    from nmix.callbacks import knob_changed\nexcept ImportError:\n    pass\nelse:\n    knob_changed()\n"
+  tile_color 0xff
+  xpos 5500
+  ypos 275
+  disable {{parent.LS9_cc_disable}}
+ }
+ Dot {
+  name MergeDot_LS9
+  tile_color 0xff
+  xpos 5534
+  ypos 2003
+ }
+set N5a18e400 [stack 0]
+ Dot {
+  name ShuffleDot_LS9
+  tile_color 0xff
+  xpos 5534
+  ypos 2028
+ }
+push $N5a18e400
+push $N5a18cd80
+add_layer {LS8 LS8.red LS8.green LS8.blue}
+ Shuffle2 {
+  fromInput1 {
+   {0}
+   B
+  }
+  in1 LS8
+  fromInput2 {
+   {0}
+   B
+  }
+  mappings "4 LS8.red 0 0 rgba.red 0 0 LS8.green 0 1 rgba.green 0 1 LS8.blue 0 2 rgba.blue 0 2 black -1 -1 rgba.alpha 0 3"
+  name Shuffle2_LS8
+  tile_color 0xff
+  xpos 4950
+  ypos 225
+ }
+ Grade {
+  white {{"parent.LS8_use_exposure ? pow(2, parent.LS8_gain.r) : parent.LS8_gain.r"} {"parent.LS8_use_exposure ? pow(2, parent.LS8_gain.g) : parent.LS8_gain.g"} {"parent.LS8_use_exposure ? pow(2, parent.LS8_gain.b) : parent.LS8_gain.b"} {"parent.LS8_use_exposure ? pow(2, parent.LS8_gain.a) : parent.LS8_gain.a"}}
+  name Grade_LS8
+  knobChanged "try:\n    from nmix.callbacks import knob_changed\nexcept ImportError:\n    pass\nelse:\n    knob_changed()\n"
+  tile_color 0xff
+  xpos 4950
+  ypos 250
+  disable {{parent.LS8_cc_disable}}
+ }
+ Saturation {
+  name Saturation_LS8
+  knobChanged "try:\n    from nmix.callbacks import knob_changed\nexcept ImportError:\n    pass\nelse:\n    knob_changed()\n"
+  tile_color 0xff
+  xpos 4950
+  ypos 275
+  disable {{parent.LS8_cc_disable}}
+ }
+ Dot {
+  name MergeDot_LS8
+  tile_color 0xff
+  xpos 4984
+  ypos 1953
+ }
+set N5a18d200 [stack 0]
+ Dot {
+  name ShuffleDot_LS8
+  tile_color 0xff
+  xpos 4984
+  ypos 1978
+ }
+push $N5a18d200
+push $N5a09ba80
+add_layer {LS7 LS7.red LS7.green LS7.blue}
+ Shuffle2 {
+  fromInput1 {
+   {0}
+   B
+  }
+  in1 LS7
+  fromInput2 {
+   {0}
+   B
+  }
+  mappings "4 LS7.red 0 0 rgba.red 0 0 LS7.green 0 1 rgba.green 0 1 LS7.blue 0 2 rgba.blue 0 2 black -1 -1 rgba.alpha 0 3"
+  name Shuffle2_LS7
+  tile_color 0xff
+  xpos 4400
+  ypos 225
+ }
+ Grade {
+  white {{"parent.LS7_use_exposure ? pow(2, parent.LS7_gain.r) : parent.LS7_gain.r"} {"parent.LS7_use_exposure ? pow(2, parent.LS7_gain.g) : parent.LS7_gain.g"} {"parent.LS7_use_exposure ? pow(2, parent.LS7_gain.b) : parent.LS7_gain.b"} {"parent.LS7_use_exposure ? pow(2, parent.LS7_gain.a) : parent.LS7_gain.a"}}
+  name Grade_LS7
+  knobChanged "try:\n    from nmix.callbacks import knob_changed\nexcept ImportError:\n    pass\nelse:\n    knob_changed()\n"
+  tile_color 0xff
+  xpos 4400
+  ypos 250
+  disable {{parent.LS7_cc_disable}}
+ }
+ Saturation {
+  name Saturation_LS7
+  knobChanged "try:\n    from nmix.callbacks import knob_changed\nexcept ImportError:\n    pass\nelse:\n    knob_changed()\n"
+  tile_color 0xff
+  xpos 4400
+  ypos 275
+  disable {{parent.LS7_cc_disable}}
+ }
+ Dot {
+  name MergeDot_LS7
+  tile_color 0xff
+  xpos 4434
+  ypos 1903
+ }
+set N5a18c000 [stack 0]
+ Dot {
+  name ShuffleDot_LS7
+  tile_color 0xff
+  xpos 4434
+  ypos 1928
+ }
+push $N5a18c000
+push $N5a09a880
+add_layer {LS6 LS6.red LS6.green LS6.blue}
+ Shuffle2 {
+  fromInput1 {
+   {0}
+   B
+  }
+  in1 LS6
+  fromInput2 {
+   {0}
+   B
+  }
+  mappings "4 LS6.red 0 0 rgba.red 0 0 LS6.green 0 1 rgba.green 0 1 LS6.blue 0 2 rgba.blue 0 2 black -1 -1 rgba.alpha 0 3"
+  name Shuffle2_LS6
+  tile_color 0xff
+  xpos 3850
+  ypos 225
+ }
+ Grade {
+  white {{"parent.LS6_use_exposure ? pow(2, parent.LS6_gain.r) : parent.LS6_gain.r"} {"parent.LS6_use_exposure ? pow(2, parent.LS6_gain.g) : parent.LS6_gain.g"} {"parent.LS6_use_exposure ? pow(2, parent.LS6_gain.b) : parent.LS6_gain.b"} {"parent.LS6_use_exposure ? pow(2, parent.LS6_gain.a) : parent.LS6_gain.a"}}
+  name Grade_LS6
+  knobChanged "try:\n    from nmix.callbacks import knob_changed\nexcept ImportError:\n    pass\nelse:\n    knob_changed()\n"
+  tile_color 0xff
+  xpos 3850
+  ypos 250
+  disable {{parent.LS6_cc_disable}}
+ }
+ Saturation {
+  name Saturation_LS6
+  knobChanged "try:\n    from nmix.callbacks import knob_changed\nexcept ImportError:\n    pass\nelse:\n    knob_changed()\n"
+  tile_color 0xff
+  xpos 3850
+  ypos 275
+  disable {{parent.LS6_cc_disable}}
+ }
+ Dot {
+  name MergeDot_LS6
+  tile_color 0xff
+  xpos 3884
+  ypos 1853
+ }
+set N5a09ad00 [stack 0]
+ Dot {
+  name ShuffleDot_LS6
+  tile_color 0xff
+  xpos 3884
+  ypos 1878
+ }
+push $N5a09ad00
+push $N5a099680
+add_layer {LS5 LS5.red LS5.green LS5.blue}
+ Shuffle2 {
+  fromInput1 {
+   {0}
+   B
+  }
+  in1 LS5
+  fromInput2 {
+   {0}
+   B
+  }
+  mappings "4 LS5.red 0 0 rgba.red 0 0 LS5.green 0 1 rgba.green 0 1 LS5.blue 0 2 rgba.blue 0 2 black -1 -1 rgba.alpha 0 3"
+  name Shuffle2_LS5
+  tile_color 0xff
+  xpos 3300
+  ypos 225
+ }
+ Grade {
+  white {{"parent.LS5_use_exposure ? pow(2, parent.LS5_gain.r) : parent.LS5_gain.r"} {"parent.LS5_use_exposure ? pow(2, parent.LS5_gain.g) : parent.LS5_gain.g"} {"parent.LS5_use_exposure ? pow(2, parent.LS5_gain.b) : parent.LS5_gain.b"} {"parent.LS5_use_exposure ? pow(2, parent.LS5_gain.a) : parent.LS5_gain.a"}}
+  name Grade_LS5
+  knobChanged "try:\n    from nmix.callbacks import knob_changed\nexcept ImportError:\n    pass\nelse:\n    knob_changed()\n"
+  tile_color 0xff
+  xpos 3300
+  ypos 250
+  disable {{parent.LS5_cc_disable}}
+ }
+ Saturation {
+  name Saturation_LS5
+  knobChanged "try:\n    from nmix.callbacks import knob_changed\nexcept ImportError:\n    pass\nelse:\n    knob_changed()\n"
+  tile_color 0xff
+  xpos 3300
+  ypos 275
+  disable {{parent.LS5_cc_disable}}
+ }
+ Dot {
+  name MergeDot_LS5
+  tile_color 0xff
+  xpos 3334
+  ypos 1803
+ }
+set N5a099b00 [stack 0]
+ Dot {
+  name ShuffleDot_LS5
+  tile_color 0xff
+  xpos 3334
+  ypos 1828
+ }
+push $N5a099b00
+push $N5a098480
+add_layer {LS4 LS4.red LS4.green LS4.blue}
+ Shuffle2 {
+  fromInput1 {
+   {0}
+   B
+  }
+  in1 LS4
+  fromInput2 {
+   {0}
+   B
+  }
+  mappings "4 LS4.red 0 0 rgba.red 0 0 LS4.green 0 1 rgba.green 0 1 LS4.blue 0 2 rgba.blue 0 2 black -1 -1 rgba.alpha 0 3"
+  name Shuffle2_LS4
+  tile_color 0xff
+  xpos 2750
+  ypos 225
+ }
+ Grade {
+  white {{"parent.LS4_use_exposure ? pow(2, parent.LS4_gain.r) : parent.LS4_gain.r"} {"parent.LS4_use_exposure ? pow(2, parent.LS4_gain.g) : parent.LS4_gain.g"} {"parent.LS4_use_exposure ? pow(2, parent.LS4_gain.b) : parent.LS4_gain.b"} {"parent.LS4_use_exposure ? pow(2, parent.LS4_gain.a) : parent.LS4_gain.a"}}
+  name Grade_LS4
+  knobChanged "try:\n    from nmix.callbacks import knob_changed\nexcept ImportError:\n    pass\nelse:\n    knob_changed()\n"
+  tile_color 0xff
+  xpos 2750
+  ypos 250
+  disable {{parent.LS4_cc_disable}}
+ }
+ Saturation {
+  name Saturation_LS4
+  knobChanged "try:\n    from nmix.callbacks import knob_changed\nexcept ImportError:\n    pass\nelse:\n    knob_changed()\n"
+  tile_color 0xff
+  xpos 2750
+  ypos 275
+  disable {{parent.LS4_cc_disable}}
+ }
+ Dot {
+  name MergeDot_LS4
+  tile_color 0xff
+  xpos 2784
+  ypos 1753
+ }
+set N5a098900 [stack 0]
+ Dot {
+  name ShuffleDot_LS4
+  tile_color 0xff
+  xpos 2784
+  ypos 1778
+ }
+push $N5a098900
+push $N59fb5180
+add_layer {LS3 LS3.red LS3.green LS3.blue}
+ Shuffle2 {
+  fromInput1 {
+   {0}
+   B
+  }
+  in1 LS3
+  fromInput2 {
+   {0}
+   B
+  }
+  mappings "4 LS3.red 0 0 rgba.red 0 0 LS3.green 0 1 rgba.green 0 1 LS3.blue 0 2 rgba.blue 0 2 black -1 -1 rgba.alpha 0 3"
+  name Shuffle2_LS3
+  tile_color 0xff
+  xpos 2200
+  ypos 225
+ }
+ Grade {
+  white {{"parent.LS3_use_exposure ? pow(2, parent.LS3_gain.r) : parent.LS3_gain.r"} {"parent.LS3_use_exposure ? pow(2, parent.LS3_gain.g) : parent.LS3_gain.g"} {"parent.LS3_use_exposure ? pow(2, parent.LS3_gain.b) : parent.LS3_gain.b"} {"parent.LS3_use_exposure ? pow(2, parent.LS3_gain.a) : parent.LS3_gain.a"}}
+  name Grade_LS3
+  knobChanged "try:\n    from nmix.callbacks import knob_changed\nexcept ImportError:\n    pass\nelse:\n    knob_changed()\n"
+  tile_color 0xff
+  xpos 2200
+  ypos 250
+  disable {{parent.LS3_cc_disable}}
+ }
+ Saturation {
+  name Saturation_LS3
+  knobChanged "try:\n    from nmix.callbacks import knob_changed\nexcept ImportError:\n    pass\nelse:\n    knob_changed()\n"
+  tile_color 0xff
+  xpos 2200
+  ypos 275
+  disable {{parent.LS3_cc_disable}}
+ }
+ Dot {
+  name MergeDot_LS3
+  tile_color 0xff
+  xpos 2234
+  ypos 1703
+ }
+set N59fb5600 [stack 0]
+ Dot {
+  name ShuffleDot_LS3
+  tile_color 0xff
+  xpos 2234
+  ypos 1728
+ }
+push $N59fb5600
+push $N59fb3f80
+add_layer {LS2 LS2.red LS2.green LS2.blue}
+ Shuffle2 {
+  fromInput1 {
+   {0}
+   B
+  }
+  in1 LS2
+  fromInput2 {
+   {0}
+   B
+  }
+  mappings "4 LS2.red 0 0 rgba.red 0 0 LS2.green 0 1 rgba.green 0 1 LS2.blue 0 2 rgba.blue 0 2 black -1 -1 rgba.alpha 0 3"
+  name Shuffle2_LS2
+  tile_color 0xff
+  xpos 1650
+  ypos 225
+ }
+ Grade {
+  white {{"parent.LS2_use_exposure ? pow(2, parent.LS2_gain.r) : parent.LS2_gain.r"} {"parent.LS2_use_exposure ? pow(2, parent.LS2_gain.g) : parent.LS2_gain.g"} {"parent.LS2_use_exposure ? pow(2, parent.LS2_gain.b) : parent.LS2_gain.b"} {"parent.LS2_use_exposure ? pow(2, parent.LS2_gain.a) : parent.LS2_gain.a"}}
+  name Grade_LS2
+  knobChanged "try:\n    from nmix.callbacks import knob_changed\nexcept ImportError:\n    pass\nelse:\n    knob_changed()\n"
+  tile_color 0xff
+  xpos 1650
+  ypos 250
+  disable {{parent.LS2_cc_disable}}
+ }
+ Saturation {
+  name Saturation_LS2
+  knobChanged "try:\n    from nmix.callbacks import knob_changed\nexcept ImportError:\n    pass\nelse:\n    knob_changed()\n"
+  tile_color 0xff
+  xpos 1650
+  ypos 275
+  disable {{parent.LS2_cc_disable}}
+ }
+ Dot {
+  name MergeDot_LS2
+  tile_color 0xff
+  xpos 1684
+  ypos 1653
+ }
+set N59fb4400 [stack 0]
+ Dot {
+  name ShuffleDot_LS2
+  tile_color 0xff
+  xpos 1684
+  ypos 1678
+ }
+push $N59fb4400
+push $N59fb2d80
+add_layer {LS1 LS1.red LS1.green LS1.blue}
+ Shuffle2 {
+  fromInput1 {
+   {0}
+   B
+  }
+  in1 LS1
+  fromInput2 {
+   {0}
+   B
+  }
+  mappings "4 LS1.red 0 0 rgba.red 0 0 LS1.green 0 1 rgba.green 0 1 LS1.blue 0 2 rgba.blue 0 2 black -1 -1 rgba.alpha 0 3"
+  name Shuffle2_LS1
+  tile_color 0xff
+  xpos 1100
+  ypos 225
+ }
+ Grade {
+  white {{"parent.LS1_use_exposure ? pow(2, parent.LS1_gain.r) : parent.LS1_gain.r"} {"parent.LS1_use_exposure ? pow(2, parent.LS1_gain.g) : parent.LS1_gain.g"} {"parent.LS1_use_exposure ? pow(2, parent.LS1_gain.b) : parent.LS1_gain.b"} {"parent.LS1_use_exposure ? pow(2, parent.LS1_gain.a) : parent.LS1_gain.a"}}
+  name Grade_LS1
+  knobChanged "try:\n    from nmix.callbacks import knob_changed\nexcept ImportError:\n    pass\nelse:\n    knob_changed()\n"
+  tile_color 0xff
+  xpos 1100
+  ypos 250
+  disable {{parent.LS1_cc_disable}}
+ }
+ Saturation {
+  name Saturation_LS1
+  knobChanged "try:\n    from nmix.callbacks import knob_changed\nexcept ImportError:\n    pass\nelse:\n    knob_changed()\n"
+  tile_color 0xff
+  xpos 1100
+  ypos 275
+  disable {{parent.LS1_cc_disable}}
+ }
+ Dot {
+  name MergeDot_LS1
+  tile_color 0xff
+  xpos 1134
+  ypos 1603
+ }
+set N59fb3200 [stack 0]
+ Dot {
+  name ShuffleDot_LS1
+  tile_color 0xff
+  xpos 1134
+  ypos 1628
+ }
+push $N59fb3200
+push $N59ebfa80
+add_layer {LS0 LS0.red LS0.green LS0.blue}
+ Shuffle2 {
+  fromInput1 {
+   {0}
+   B
+  }
+  in1 LS0
+  fromInput2 {
+   {0}
+   B
+  }
+  mappings "4 LS0.red 0 0 rgba.red 0 0 LS0.green 0 1 rgba.green 0 1 LS0.blue 0 2 rgba.blue 0 2 black -1 -1 rgba.alpha 0 3"
+  name Shuffle2_LS0
+  tile_color 0xff
+  xpos 550
+  ypos 225
+ }
+ Grade {
+  white {{"parent.LS0_use_exposure ? pow(2, parent.LS0_gain.r) : parent.LS0_gain.r"} {"parent.LS0_use_exposure ? pow(2, parent.LS0_gain.g) : parent.LS0_gain.g"} {"parent.LS0_use_exposure ? pow(2, parent.LS0_gain.b) : parent.LS0_gain.b"} {"parent.LS0_use_exposure ? pow(2, parent.LS0_gain.a) : parent.LS0_gain.a"}}
+  name Grade_LS0
+  knobChanged "try:\n    from nmix.callbacks import knob_changed\nexcept ImportError:\n    pass\nelse:\n    knob_changed()\n"
+  tile_color 0xff
+  xpos 550
+  ypos 250
+  disable {{parent.LS0_cc_disable}}
+ }
+ Saturation {
+  name Saturation_LS0
+  knobChanged "try:\n    from nmix.callbacks import knob_changed\nexcept ImportError:\n    pass\nelse:\n    knob_changed()\n"
+  tile_color 0xff
+  xpos 550
+  ypos 275
+  disable {{parent.LS0_cc_disable}}
+ }
+ Dot {
+  name MergeDot_LS0
+  tile_color 0xff
+  xpos 584
+  ypos 1553
+ }
+set N59fb2000 [stack 0]
+ Dot {
+  name ShuffleDot_LS0
+  tile_color 0xff
+  xpos 584
+  ypos 1578
+ }
+push $N59fb2000
+push $N59ebed00
+ Remove {
+  channels rgba
+  name Remove1
+  tile_color 0xff
+  xpos 0
+  ypos 1500
+ }
+ Merge2 {
+  inputs 2
+  operation plus
+  name Merge2_LS0
+  tile_color 0xff
+  xpos 0
+  ypos 1550
+  disable {{"parent.LS0_mute || (parent.nmix_solo_active && !parent.LS0_solo)"}}
+ }
+ Shuffle2 {
+  inputs 2
+  fromInput1 {
+   {1}
+   B
+   A
+  }
+  out1 LS0
+  fromInput2 {
+   {0}
+   B
+  }
+  mappings "3 rgba.red 0 0 LS0.red 0 0 rgba.green 0 1 LS0.green 0 1 rgba.blue 0 2 LS0.blue 0 2"
+  name ShuffleBack_LS0
+  tile_color 0xff
+  xpos 0
+  ypos 1575
+ }
+ Merge2 {
+  inputs 2
+  operation plus
+  name Merge2_LS1
+  tile_color 0xff
+  xpos 0
+  ypos 1600
+  disable {{"parent.LS1_mute || (parent.nmix_solo_active && !parent.LS1_solo)"}}
+ }
+ Shuffle2 {
+  inputs 2
+  fromInput1 {
+   {1}
+   B
+   A
+  }
+  out1 LS1
+  fromInput2 {
+   {0}
+   B
+  }
+  mappings "3 rgba.red 0 0 LS1.red 0 0 rgba.green 0 1 LS1.green 0 1 rgba.blue 0 2 LS1.blue 0 2"
+  name ShuffleBack_LS1
+  tile_color 0xff
+  xpos 0
+  ypos 1625
+ }
+ Merge2 {
+  inputs 2
+  operation plus
+  name Merge2_LS2
+  tile_color 0xff
+  xpos 0
+  ypos 1650
+  disable {{"parent.LS2_mute || (parent.nmix_solo_active && !parent.LS2_solo)"}}
+ }
+ Shuffle2 {
+  inputs 2
+  fromInput1 {
+   {1}
+   B
+   A
+  }
+  out1 LS2
+  fromInput2 {
+   {0}
+   B
+  }
+  mappings "3 rgba.red 0 0 LS2.red 0 0 rgba.green 0 1 LS2.green 0 1 rgba.blue 0 2 LS2.blue 0 2"
+  name ShuffleBack_LS2
+  tile_color 0xff
+  xpos 0
+  ypos 1675
+ }
+ Merge2 {
+  inputs 2
+  operation plus
+  name Merge2_LS3
+  tile_color 0xff
+  xpos 0
+  ypos 1700
+  disable {{"parent.LS3_mute || (parent.nmix_solo_active && !parent.LS3_solo)"}}
+ }
+ Shuffle2 {
+  inputs 2
+  fromInput1 {
+   {1}
+   B
+   A
+  }
+  out1 LS3
+  fromInput2 {
+   {0}
+   B
+  }
+  mappings "3 rgba.red 0 0 LS3.red 0 0 rgba.green 0 1 LS3.green 0 1 rgba.blue 0 2 LS3.blue 0 2"
+  name ShuffleBack_LS3
+  tile_color 0xff
+  xpos 0
+  ypos 1725
+ }
+ Merge2 {
+  inputs 2
+  operation plus
+  name Merge2_LS4
+  tile_color 0xff
+  xpos 0
+  ypos 1750
+  disable {{"parent.LS4_mute || (parent.nmix_solo_active && !parent.LS4_solo)"}}
+ }
+ Shuffle2 {
+  inputs 2
+  fromInput1 {
+   {1}
+   B
+   A
+  }
+  out1 LS4
+  fromInput2 {
+   {0}
+   B
+  }
+  mappings "3 rgba.red 0 0 LS4.red 0 0 rgba.green 0 1 LS4.green 0 1 rgba.blue 0 2 LS4.blue 0 2"
+  name ShuffleBack_LS4
+  tile_color 0xff
+  xpos 0
+  ypos 1775
+ }
+ Merge2 {
+  inputs 2
+  operation plus
+  name Merge2_LS5
+  tile_color 0xff
+  xpos 0
+  ypos 1800
+  disable {{"parent.LS5_mute || (parent.nmix_solo_active && !parent.LS5_solo)"}}
+ }
+ Shuffle2 {
+  inputs 2
+  fromInput1 {
+   {1}
+   B
+   A
+  }
+  out1 LS5
+  fromInput2 {
+   {0}
+   B
+  }
+  mappings "3 rgba.red 0 0 LS5.red 0 0 rgba.green 0 1 LS5.green 0 1 rgba.blue 0 2 LS5.blue 0 2"
+  name ShuffleBack_LS5
+  tile_color 0xff
+  xpos 0
+  ypos 1825
+ }
+ Merge2 {
+  inputs 2
+  operation plus
+  name Merge2_LS6
+  tile_color 0xff
+  xpos 0
+  ypos 1850
+  disable {{"parent.LS6_mute || (parent.nmix_solo_active && !parent.LS6_solo)"}}
+ }
+ Shuffle2 {
+  inputs 2
+  fromInput1 {
+   {1}
+   B
+   A
+  }
+  out1 LS6
+  fromInput2 {
+   {0}
+   B
+  }
+  mappings "3 rgba.red 0 0 LS6.red 0 0 rgba.green 0 1 LS6.green 0 1 rgba.blue 0 2 LS6.blue 0 2"
+  name ShuffleBack_LS6
+  tile_color 0xff
+  xpos 0
+  ypos 1875
+ }
+ Merge2 {
+  inputs 2
+  operation plus
+  name Merge2_LS7
+  tile_color 0xff
+  xpos 0
+  ypos 1900
+  disable {{"parent.LS7_mute || (parent.nmix_solo_active && !parent.LS7_solo)"}}
+ }
+ Shuffle2 {
+  inputs 2
+  fromInput1 {
+   {1}
+   B
+   A
+  }
+  out1 LS7
+  fromInput2 {
+   {0}
+   B
+  }
+  mappings "3 rgba.red 0 0 LS7.red 0 0 rgba.green 0 1 LS7.green 0 1 rgba.blue 0 2 LS7.blue 0 2"
+  name ShuffleBack_LS7
+  tile_color 0xff
+  xpos 0
+  ypos 1925
+ }
+ Merge2 {
+  inputs 2
+  operation plus
+  name Merge2_LS8
+  tile_color 0xff
+  xpos 0
+  ypos 1950
+  disable {{"parent.LS8_mute || (parent.nmix_solo_active && !parent.LS8_solo)"}}
+ }
+ Shuffle2 {
+  inputs 2
+  fromInput1 {
+   {1}
+   B
+   A
+  }
+  out1 LS8
+  fromInput2 {
+   {0}
+   B
+  }
+  mappings "3 rgba.red 0 0 LS8.red 0 0 rgba.green 0 1 LS8.green 0 1 rgba.blue 0 2 LS8.blue 0 2"
+  name ShuffleBack_LS8
+  tile_color 0xff
+  xpos 0
+  ypos 1975
+ }
+ Merge2 {
+  inputs 2
+  operation plus
+  name Merge2_LS9
+  tile_color 0xff
+  xpos 0
+  ypos 2000
+  disable {{"parent.LS9_mute || (parent.nmix_solo_active && !parent.LS9_solo)"}}
+ }
+ Shuffle2 {
+  inputs 2
+  fromInput1 {
+   {1}
+   B
+   A
+  }
+  out1 LS9
+  fromInput2 {
+   {0}
+   B
+  }
+  mappings "3 rgba.red 0 0 LS9.red 0 0 rgba.green 0 1 LS9.green 0 1 rgba.blue 0 2 LS9.blue 0 2"
+  name ShuffleBack_LS9
+  tile_color 0xff
+  xpos 0
+  ypos 2025
+ }
+ Merge2 {
+  inputs 2
+  operation plus
+  name Merge2_LS10
+  tile_color 0xff
+  xpos 0
+  ypos 2050
+  disable {{"parent.LS10_mute || (parent.nmix_solo_active && !parent.LS10_solo)"}}
+ }
+ Shuffle2 {
+  inputs 2
+  fromInput1 {
+   {1}
+   B
+   A
+  }
+  out1 LS10
+  fromInput2 {
+   {0}
+   B
+  }
+  mappings "3 rgba.red 0 0 LS10.red 0 0 rgba.green 0 1 LS10.green 0 1 rgba.blue 0 2 LS10.blue 0 2"
+  name ShuffleBack_LS10
+  tile_color 0xff
+  xpos 0
+  ypos 2075
+ }
+ Merge2 {
+  inputs 2
+  operation plus
+  name Merge2_LS11
+  tile_color 0xff
+  xpos 0
+  ypos 2100
+  disable {{"parent.LS11_mute || (parent.nmix_solo_active && !parent.LS11_solo)"}}
+ }
+ Shuffle2 {
+  inputs 2
+  fromInput1 {
+   {1}
+   B
+   A
+  }
+  out1 LS11
+  fromInput2 {
+   {0}
+   B
+  }
+  mappings "3 rgba.red 0 0 LS11.red 0 0 rgba.green 0 1 LS11.green 0 1 rgba.blue 0 2 LS11.blue 0 2"
+  name ShuffleBack_LS11
+  tile_color 0xff
+  xpos 0
+  ypos 2125
+ }
+ Merge2 {
+  inputs 2
+  operation plus
+  name Merge2_LS12
+  tile_color 0xff
+  xpos 0
+  ypos 2150
+  disable {{"parent.LS12_mute || (parent.nmix_solo_active && !parent.LS12_solo)"}}
+ }
+ Shuffle2 {
+  inputs 2
+  fromInput1 {
+   {1}
+   B
+   A
+  }
+  out1 LS12
+  fromInput2 {
+   {0}
+   B
+  }
+  mappings "3 rgba.red 0 0 LS12.red 0 0 rgba.green 0 1 LS12.green 0 1 rgba.blue 0 2 LS12.blue 0 2"
+  name ShuffleBack_LS12
+  tile_color 0xff
+  xpos 0
+  ypos 2175
+ }
+ Merge2 {
+  inputs 2
+  operation plus
+  name Merge2_LS13
+  tile_color 0xff
+  xpos 0
+  ypos 2200
+  disable {{"parent.LS13_mute || (parent.nmix_solo_active && !parent.LS13_solo)"}}
+ }
+ Shuffle2 {
+  inputs 2
+  fromInput1 {
+   {1}
+   B
+   A
+  }
+  out1 LS13
+  fromInput2 {
+   {0}
+   B
+  }
+  mappings "3 rgba.red 0 0 LS13.red 0 0 rgba.green 0 1 LS13.green 0 1 rgba.blue 0 2 LS13.blue 0 2"
+  name ShuffleBack_LS13
+  tile_color 0xff
+  xpos 0
+  ypos 2225
+ }
+ Merge2 {
+  inputs 2
+  operation plus
+  name Merge2_LS14
+  tile_color 0xff
+  xpos 0
+  ypos 2250
+  disable {{"parent.LS14_mute || (parent.nmix_solo_active && !parent.LS14_solo)"}}
+ }
+ Shuffle2 {
+  inputs 2
+  fromInput1 {
+   {1}
+   B
+   A
+  }
+  out1 LS14
+  fromInput2 {
+   {0}
+   B
+  }
+  mappings "3 rgba.red 0 0 LS14.red 0 0 rgba.green 0 1 LS14.green 0 1 rgba.blue 0 2 LS14.blue 0 2"
+  name ShuffleBack_LS14
+  tile_color 0xff
+  xpos 0
+  ypos 2275
+ }
+ Merge2 {
+  inputs 2
+  operation plus
+  name Merge2_LS15
+  tile_color 0xff
+  xpos 0
+  ypos 2300
+  disable {{"parent.LS15_mute || (parent.nmix_solo_active && !parent.LS15_solo)"}}
+ }
+ Shuffle2 {
+  inputs 2
+  fromInput1 {
+   {1}
+   B
+   A
+  }
+  out1 LS15
+  fromInput2 {
+   {0}
+   B
+  }
+  mappings "3 rgba.red 0 0 LS15.red 0 0 rgba.green 0 1 LS15.green 0 1 rgba.blue 0 2 LS15.blue 0 2"
+  name ShuffleBack_LS15
+  tile_color 0xff
+  xpos 0
+  ypos 2325
+ }
+ Merge2 {
+  inputs 2
+  operation plus
+  name Merge2_LS16
+  tile_color 0xff
+  xpos 0
+  ypos 2350
+  disable {{"parent.LS16_mute || (parent.nmix_solo_active && !parent.LS16_solo)"}}
+ }
+ Shuffle2 {
+  inputs 2
+  fromInput1 {
+   {1}
+   B
+   A
+  }
+  out1 LS16
+  fromInput2 {
+   {0}
+   B
+  }
+  mappings "3 rgba.red 0 0 LS16.red 0 0 rgba.green 0 1 LS16.green 0 1 rgba.blue 0 2 LS16.blue 0 2"
+  name ShuffleBack_LS16
+  tile_color 0xff
+  xpos 0
+  ypos 2375
+ }
+ Merge2 {
+  inputs 2
+  operation plus
+  name Merge2_LS17
+  tile_color 0xff
+  xpos 0
+  ypos 2400
+  disable {{"parent.LS17_mute || (parent.nmix_solo_active && !parent.LS17_solo)"}}
+ }
+ Shuffle2 {
+  inputs 2
+  fromInput1 {
+   {1}
+   B
+   A
+  }
+  out1 LS17
+  fromInput2 {
+   {0}
+   B
+  }
+  mappings "3 rgba.red 0 0 LS17.red 0 0 rgba.green 0 1 LS17.green 0 1 rgba.blue 0 2 LS17.blue 0 2"
+  name ShuffleBack_LS17
+  tile_color 0xff
+  xpos 0
+  ypos 2425
+ }
+ Merge2 {
+  inputs 2
+  operation plus
+  name Merge2_LS18
+  tile_color 0xff
+  xpos 0
+  ypos 2450
+  disable {{"parent.LS18_mute || (parent.nmix_solo_active && !parent.LS18_solo)"}}
+ }
+ Shuffle2 {
+  inputs 2
+  fromInput1 {
+   {1}
+   B
+   A
+  }
+  out1 LS18
+  fromInput2 {
+   {0}
+   B
+  }
+  mappings "3 rgba.red 0 0 LS18.red 0 0 rgba.green 0 1 LS18.green 0 1 rgba.blue 0 2 LS18.blue 0 2"
+  name ShuffleBack_LS18
+  tile_color 0xff
+  xpos 0
+  ypos 2475
+ }
+ Merge2 {
+  inputs 2
+  operation plus
+  name Merge2_LS19
+  tile_color 0xff
+  xpos 0
+  ypos 2500
+  disable {{"parent.LS19_mute || (parent.nmix_solo_active && !parent.LS19_solo)"}}
+ }
+ Shuffle2 {
+  inputs 2
+  fromInput1 {
+   {1}
+   B
+   A
+  }
+  out1 LS19
+  fromInput2 {
+   {0}
+   B
+  }
+  mappings "3 rgba.red 0 0 LS19.red 0 0 rgba.green 0 1 LS19.green 0 1 rgba.blue 0 2 LS19.blue 0 2"
+  name ShuffleBack_LS19
+  tile_color 0xff
+  xpos 0
+  ypos 2525
+ }
+ Shuffle2 {
+  inputs 2
+  fromInput1 {
+   {1}
+   B
+   A
+  }
+  in1 alpha
+  out1 alpha
+  fromInput2 {
+   {0}
+   B
+  }
+  mappings "1 rgba.alpha 0 0 rgba.alpha 0 0"
+  name Shuffle2_nmix_alpha
+  tile_color 0xff
+  xpos 0
+  ypos 2800
+ }
+ Premult {
+  channels all
+  name Premult_nmix_output
+  tile_color 0xff
+  xpos 0
+  ypos 2850
+ }
+ Output {
+  name Output_nmix_output
+  tile_color 0xff
+  xpos 0
+  ypos 2900
+ }
+end_group

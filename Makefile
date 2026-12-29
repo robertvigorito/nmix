@@ -1,6 +1,6 @@
 package=nmix
 
-.PHONY: clean build clean-build clean-pyc clean-test docs docs-serve format lint check lint-check install sync test coverage
+.PHONY: clean build clean-build clean-pyc clean-test docs docs-serve format lint check lint-check install sync groups test coverage
 
 clean: clean-build clean-pyc clean-test ## remove all build, test, coverage and Python artifacts
 
@@ -67,6 +67,9 @@ install: clean
 
 sync: ## install or update the project environment and dependencies
 	uv sync
+
+groups: ## save the ready-made nodes with Nuke, using an interactive license
+	uv run python tools/write_groups.py -- -i
 
 test: ## run tests quickly with the default Python
 	uv run pytest ./tests
