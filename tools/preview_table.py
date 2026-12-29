@@ -29,13 +29,15 @@ def main(argv: list[str]) -> int:
     faulthandler.enable()
     nuke = fake_nuke.install()
     # nmix binds the nuke module when it is imported, so the fake goes first
-    from nmix.create import create_prebuilt
-    from nmix.nuke.widgets import LightMixTabWidget
+    from nmix.builder import NmixGroupBuilder
+    from nmix.prebuilt import light_layers
+    from nmix.qt_widgets.tabs import LightMixTabWidget
 
     app = QtWidgets.QApplication(argv)
-    group = create_prebuilt(int(argv[1]) if len(argv) > 1 else 4)
-    group.node("Grade_C_LS1")["white"].setValue(1.5)
-    group["C_LS0_mute"].setValue(True)
+    layers = light_layers(int(argv[1]) if len(argv) > 1 else 4)
+    group = NmixGroupBuilder(layers).build_all()
+    group[f"{layers[1]}_gain"].setValue(1.5)
+    group[f"{layers[0]}_mute"].setValue(True)
     nuke.context = (group, group["nmix_table"])
     widget = group["nmix_table"].widget = LightMixTabWidget()
     widget.setWindowTitle("nmix preview")

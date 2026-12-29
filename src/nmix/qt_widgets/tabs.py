@@ -1,11 +1,15 @@
-"""Main widget of the nmix node: the light table and its filter."""
+"""Main widget of the nmix node: the light table and its filter.
+
+The table knob stores the path of ``LightMixTabWidget``, so moving or renaming it
+breaks saved scripts.
+"""
 
 from typing import Any
 
 from Qt import QtCore, QtWidgets
 
-from nmix.qt_widgets.table import JumpIn, LightMixTableWidget
-from nmix.qt_widgets.undo import UndoScope
+import nuke as _nuke
+from nmix.qt_widgets.table import LightMixTableWidget
 
 FILTER_STYLE = """
 QLineEdit {
@@ -26,30 +30,14 @@ QLineEdit:focus {
 class LightMixTabWidget(QtWidgets.QTabWidget):
     """Tab widget holding the light table, with a filter beside the tab."""
 
-    def __init__(
-        self,
-        node: Any,
-        undo: UndoScope | None = None,
-        jump_in: JumpIn | None = None,
-        parent: Any = None,
-    ) -> None:
-        """Create the nmix controls for a node.
+    def __init__(self, parent: Any = None) -> None:
+        """Create the controls for the node whose knob is being drawn.
 
         Args:
-            node: Node whose knobs are controlled.
-            undo: Undo scope passed to the table; a no-op scope when omitted.
-            jump_in: Optional ``(node, nodes) -> bool`` callable for table
-                "Jump in" actions.
             parent: Optional Qt parent.
-
-        Returns:
-            None after initialization.
         """
         super().__init__(parent)
-        self.node = node
-        self.table = LightMixTableWidget(
-            node=node, undo=undo, jump_in=jump_in, parent=self
-        )
+        self.table = LightMixTableWidget(node=_nuke.thisNode(), parent=self)
         self.addTab(self.table, "Lights")
         self.filter_edit = QtWidgets.QLineEdit(self)
         self.filter_edit.setPlaceholderText("Filter lights")
@@ -59,8 +47,17 @@ class LightMixTabWidget(QtWidgets.QTabWidget):
         self.setCornerWidget(self.filter_edit, QtCore.Qt.TopRightCorner)
         # Without the frame around the page there is no empty box below the table
         self.setDocumentMode(True)
+        self.setSizePolicy(QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Fixed)
         self.table.height_changed.connect(self._fit_height)
         self._fit_height()
+
+    def sizeHint(self) -> Any:  # noqa: N802
+        """Report the fitted height, so Nuke does not reserve empty space below.
+
+        Returns:
+            The preferred size.
+        """
+        return QtCore.QSize(super().sizeHint().width(), self.maximumHeight())
 
     def _fit_height(self) -> bool:
         """Make the panel exactly as tall as the table.
@@ -71,7 +68,7 @@ class LightMixTabWidget(QtWidgets.QTabWidget):
         bar_height = max(
             self.tabBar().sizeHint().height(), self.filter_edit.sizeHint().height()
         )
-        self.setFixedHeight(bar_height + self.table.maximumHeight() + 4)
+        self.setFixedHeight(bar_height + self.table.maximumHeight())
         return True
 
     def refresh(self) -> bool:

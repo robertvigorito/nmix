@@ -1,7 +1,3 @@
-"""Pure-Python foundations for the nmix Nuke tool."""
-
-from nmix.nuke import widgets  # noqa: F401  # Expose nmix.nuke.widgets for gizmo knob scripts.
-
-__all__ = ["__version__"]
+"""Nuke tool that grades the light AOVs of a render and adds them back together."""
 
 __version__ = "0.2.0"

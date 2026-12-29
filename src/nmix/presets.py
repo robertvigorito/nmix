@@ -2,13 +2,11 @@
 
 import json
 from pathlib import Path
-from typing import Any, Final
+from typing import Any
 
-from nmix.grades import GRADE_KNOBS, SWITCHES, get_grades, set_grades
+from nmix.constants import GRADES, PRESET_FORMAT, PRESET_VERSION, SWITCHES
+from nmix.grades import get_grades, set_grades
 from nmix.layers import get_layers
-
-PRESET_FORMAT: Final[str] = "nmix"
-PRESET_VERSION: Final[int] = 1
 
 
 def save_preset(node: Any, path: Path) -> bool:
@@ -30,7 +28,7 @@ def save_preset(node: Any, path: Path) -> bool:
     return True
 
 
-def load_preset(node: Any, path: Path) -> list[str]:
+def load_preset(node: Any, path: Path) -> tuple[list[str], list[str]]:
     """Apply a JSON preset to the lights it shares with a node.
 
     Args:
@@ -38,7 +36,7 @@ def load_preset(node: Any, path: Path) -> list[str]:
         path: File to read.
 
     Returns:
-        Layers in the preset that the node does not have.
+        Layers the preset was applied to, and layers the node does not have.
 
     Raises:
         ValueError: If the file is not a valid nmix preset. The node is not changed.
@@ -54,13 +52,13 @@ def load_preset(node: Any, path: Path) -> list[str]:
     for layer, values in layers.items():
         if (
             not isinstance(values, dict)
-            or any(not isinstance(values.get(name, ""), str) for name in GRADE_KNOBS)
+            or any(not isinstance(values.get(name, ""), str) for name in GRADES)
             or any(not isinstance(values.get(name, False), bool) for name in SWITCHES)
         ):
             raise ValueError(f"the preset has invalid values for {layer}")
 
     node_layers = get_layers(node)
-    for layer in node_layers:
-        if layer in layers:
-            set_grades(node=node, layer=layer, values=layers[layer])
-    return [layer for layer in layers if layer not in node_layers]
+    applied = [layer for layer in node_layers if layer in layers]
+    for layer in applied:
+        set_grades(node=node, layer=layer, values=layers[layer])
+    return applied, [layer for layer in layers if layer not in node_layers]

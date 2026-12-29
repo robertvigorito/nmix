@@ -2,13 +2,14 @@
 
 import re
 from collections.abc import Iterable
-from typing import Any, Final
+from typing import Any
 
-LAYERS_KNOB: Final[str] = "nmix_layers"
-LIGHT_PATTERN: Final[re.Pattern[str]] = re.compile(r"C_LS[0-9]+")
-# Knob names and expressions are built from layer names, so they must be identifiers.
-VALID_LAYER_PATTERN: Final[re.Pattern[str]] = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
-WORKING_LAYERS: Final[frozenset[str]] = frozenset({"rgb", "rgba", "alpha"})
+from nmix.constants import (
+    LAYERS_KNOB,
+    LIGHT_PATTERN,
+    VALID_LAYER_PATTERN,
+    WORKING_LAYERS,
+)
 
 
 def get_layers(node: Any) -> list[str]:
@@ -31,7 +32,7 @@ def sort_layers(layers: Iterable[str]) -> list[str]:
         layers: Layer names.
 
     Returns:
-        Sorted names, for example ``C_LS2`` before ``C_LS10``.
+        Sorted names, for example ``LS2`` before ``LS10``.
     """
     return sorted(
         layers,
@@ -61,3 +62,20 @@ def color_layers(node: Any | None) -> list[str]:
     return sort_layers(
         name for name in names - WORKING_LAYERS if VALID_LAYER_PATTERN.fullmatch(name)
     )
+
+
+def new_lights(node: Any) -> list[str]:
+    """List the lights on an nmix node's input that the node does not have.
+
+    Args:
+        node: The nmix group node.
+
+    Returns:
+        Sorted layer names, only those named like a light.
+    """
+    current = get_layers(node)
+    return [
+        layer
+        for layer in color_layers(node.input(0))
+        if LIGHT_PATTERN.fullmatch(layer) and layer not in current
+    ]

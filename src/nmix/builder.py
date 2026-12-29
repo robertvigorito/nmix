@@ -4,48 +4,36 @@ from collections.abc import Sequence
 from typing import Any
 
 import nuke as _nuke
+from nmix.constants import (
+    BACKDROP_BOTTOM_PADDING,
+    BACKDROP_TILE_COLOR,
+    BACKDROP_TOP_PADDING,
+    BACKDROP_X_PADDING,
+    BRANCH_MERGE_Y_PADDING,
+    BRANCH_NODE_Y_PADDING,
+    BRANCH_OUTPUT_Y_OFFSET,
+    BRANCH_TEMPLATE,
+    BRANCH_TRUNK_Y_OFFSET,
+    BRANCH_UNPREMULT_Y_OFFSET,
+    BRANCH_X_PADDING,
+    BRANCH_Y_OFFSET_START,
+    DOT_X_OFFSET,
+    DOT_Y_OFFSET,
+    GROUP_NODE_TILE_COLOR,
+    INPUT_TRUNK_NAME,
+    INTERNAL_NODE_TILE_COLOR,
+    NODE_WIDTH,
+    OUTPUT_NODE_NAMES,
+    VALID_LAYER_PATTERN,
+)
 from nmix.controls import (
+    add_advanced_controls,
     add_group_controls,
     add_layer_controls,
     remove_layer_controls,
     set_layers,
 )
-from nmix.layers import VALID_LAYER_PATTERN, get_layers
-
-INTERNAL_NODE_TILE_COLOR = 255
-GROUP_NODE_TILE_COLOR = 65535
-
-DOT_X_OFFSET = 34
-DOT_Y_OFFSET = 3
-
-BRANCH_Y_OFFSET_START = 1500
-BRANCH_X_PADDING = 550
-BRANCH_UNPREMULT_Y_OFFSET = 100
-BRANCH_TRUNK_Y_OFFSET = 200
-BRANCH_NODE_Y_PADDING = 25
-BRANCH_MERGE_Y_PADDING = 50
-BRANCH_OUTPUT_Y_OFFSET = 300
-
-# Around a whole branch, with space at the top for the label
-BACKDROP_TILE_COLOR = 0x262E36FF
-BACKDROP_X_PADDING = 200
-BACKDROP_TOP_PADDING = 70
-BACKDROP_BOTTOM_PADDING = 60
-NODE_WIDTH = 80
-
-BRANCH_TEMPLATE = {
-    "Shuffle2": {"in1": "{layer_name}"},
-    "Grade": {},
-    "Saturation": {},
-}
-
-# Names of the nodes shared by every light, as created by make_internal_node.
-INPUT_TRUNK_NAME = "Trunk_nmix_input"
-OUTPUT_NODE_NAMES = (
-    "Shuffle2_nmix_alpha",
-    "Premult_nmix_output",
-    "Output_nmix_output",
-)
+from nmix.layers import get_layers
 
 
 def make_internal_node(
@@ -348,7 +336,7 @@ class NmixGroupBuilder:
         if branch_node is None:
             raise ValueError(f"the {layer_name} branch is disconnected")
 
-        # Nodes built before backdrops were added do not have one
+        # The artist may have deleted the backdrop
         backdrop_node = group.node(f"Backdrop_{layer_name}")
         if backdrop_node is not None:
             removed[backdrop_node.name()] = backdrop_node
@@ -382,5 +370,6 @@ class NmixGroupBuilder:
             self.build_output_graph(stream_node=self.build_input_graph())
         for layer_name in self.layers:
             self.add_layer(layer_name)
+        add_advanced_controls(self.group_node)
         self.group_node["show_group_view"].setValue(True)
         return self.group_node

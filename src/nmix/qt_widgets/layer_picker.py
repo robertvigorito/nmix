@@ -5,6 +5,8 @@ from typing import Any
 
 from Qt import QtCore, QtWidgets
 
+DEFAULT_TITLE = "Select light AOVs"
+
 
 class LayerPickerDialog(QtWidgets.QDialog):
     """Checkable, filterable list of layers."""
@@ -14,6 +16,7 @@ class LayerPickerDialog(QtWidgets.QDialog):
         layers: Sequence[str],
         checked: Sequence[str],
         missing: Sequence[str] = (),
+        title: str = DEFAULT_TITLE,
         parent: Any = None,
     ) -> None:
         """Create the dialog.
@@ -22,10 +25,11 @@ class LayerPickerDialog(QtWidgets.QDialog):
             layers: Layers to list, in display order.
             checked: Layers ticked at the start.
             missing: Layers to mark as absent from the input.
+            title: Window title.
             parent: Optional Qt parent.
         """
         super().__init__(parent)
-        self.setWindowTitle("Select light AOVs")
+        self.setWindowTitle(title)
         self.filter_edit = QtWidgets.QLineEdit()
         self.filter_edit.setPlaceholderText("Filter layers")
         self.filter_edit.setClearButtonEnabled(True)
@@ -96,7 +100,10 @@ class LayerPickerDialog(QtWidgets.QDialog):
 
 
 def pick_layers(
-    layers: Sequence[str], checked: Sequence[str], missing: Sequence[str] = ()
+    layers: Sequence[str],
+    checked: Sequence[str],
+    missing: Sequence[str] = (),
+    title: str = DEFAULT_TITLE,
 ) -> list[str] | None:
     """Ask the artist to choose layers.
 
@@ -104,6 +111,7 @@ def pick_layers(
         layers: Layers to list, in display order.
         checked: Layers ticked at the start.
         missing: Layers to mark as absent from the input.
+        title: Window title.
 
     Returns:
         The chosen layers, or None when the dialog is cancelled.
@@ -112,6 +120,7 @@ def pick_layers(
         layers=layers,
         checked=checked,
         missing=missing,
+        title=title,
         parent=QtWidgets.QApplication.activeWindow(),
     )
     # PySide2 only has exec_

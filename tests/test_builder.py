@@ -9,7 +9,7 @@ import nmix.builder
 from nmix.builder import NmixGroupBuilder
 from nmix.layers import get_layers
 
-LAYERS = ["C_LS0", "C_LS1", "C_LS2"]
+LAYERS = ["LS0", "LS1", "LS2"]
 
 
 def spine(group: Any) -> list[str]:
@@ -59,12 +59,12 @@ def test_graph_recombines_every_layer(nuke: Any) -> None:
         "Output_nmix_output",
         "Premult_nmix_output",
         "Shuffle2_nmix_alpha",
-        "ShuffleBack_C_LS2",
-        "Merge2_C_LS2",
-        "ShuffleBack_C_LS1",
-        "Merge2_C_LS1",
-        "ShuffleBack_C_LS0",
-        "Merge2_C_LS0",
+        "ShuffleBack_LS2",
+        "Merge2_LS2",
+        "ShuffleBack_LS1",
+        "Merge2_LS1",
+        "ShuffleBack_LS0",
+        "Merge2_LS0",
         "Remove",
         "Trunk_nmix_input",
         "Unpremult",
@@ -83,21 +83,21 @@ def test_branch_is_graded_before_the_merge() -> None:
     """Feed the merge and the shuffle back from the graded layer."""
     group = NmixGroupBuilder(LAYERS).build_all()
 
-    node, names = group.node("Merge2_C_LS1").input(1), []
+    node, names = group.node("Merge2_LS1").input(1), []
     while node is not None:
         names.append(node.name())
         node = node.input(0)
     assert names[:6] == [
-        "MergeDot_C_LS1",
-        "Saturation_C_LS1",
-        "Grade_C_LS1",
-        "Shuffle2_C_LS1",
-        "Trunk_C_LS1",
-        "Trunk_C_LS0",
+        "MergeDot_LS1",
+        "Saturation_LS1",
+        "Grade_LS1",
+        "Shuffle2_LS1",
+        "Trunk_LS1",
+        "Trunk_LS0",
     ]
-    assert group.node("Shuffle2_C_LS1")["in1"].value() == "C_LS1"
-    assert group.node("ShuffleBack_C_LS1")["out1"].value() == "C_LS1"
-    assert group.node("ShuffleBack_C_LS1").input(1).input(0).name() == "MergeDot_C_LS1"
+    assert group.node("Shuffle2_LS1")["in1"].value() == "LS1"
+    assert group.node("ShuffleBack_LS1")["out1"].value() == "LS1"
+    assert group.node("ShuffleBack_LS1").input(1).input(0).name() == "MergeDot_LS1"
 
 
 def test_each_light_has_its_own_backdrop() -> None:
@@ -141,11 +141,23 @@ def test_links_point_at_existing_knobs() -> None:
     group = NmixGroupBuilder(LAYERS).build_all()
 
     links = {name: knob.link for name, knob in group.knobs().items() if knob.link}
-    assert len(links) == 5 * len(LAYERS)
-    assert links["C_LS1_gain"] == "Grade_C_LS1.white"
+    assert len(links) == 4 * len(LAYERS)
+    assert links["LS1_multiply"] == "Grade_LS1.multiply"
     for link in links.values():
         node_name, knob_name = link.split(".")
         assert group.node(node_name).knob(knob_name) is not None
+
+
+def test_line_below_table_and_switches_in_one_row() -> None:
+    """Draw a line below the table and keep a light's switches together."""
+    names = list(NmixGroupBuilder(LAYERS).build_all().knobs())
+
+    divider = names.index("nmix_table_divider")
+    assert names[divider - 1] == "nmix_table"
+    assert divider < names.index("LS0_group")
+    switches = ["cc_disable", "solo", "mute", "use_exposure"]
+    first = names.index("LS0_cc_disable")
+    assert names[first : first + 4] == [f"LS0_{name}" for name in switches]
 
 
 def test_mute_and_solo_choose_the_summed_layers() -> None:
@@ -153,26 +165,67 @@ def test_mute_and_solo_choose_the_summed_layers() -> None:
     group = NmixGroupBuilder(LAYERS).build_all()
     assert summed_layers(group) == LAYERS
 
-    group["C_LS1_mute"].setValue(True)
-    assert summed_layers(group) == ["C_LS0", "C_LS2"]
+    group["LS1_mute"].setValue(True)
+    assert summed_layers(group) == ["LS0", "LS2"]
 
-    group["C_LS0_solo"].setValue(True)
-    assert summed_layers(group) == ["C_LS0"]
+    group["LS0_solo"].setValue(True)
+    assert summed_layers(group) == ["LS0"]
 
-    group["C_LS2_solo"].setValue(True)
-    assert group["C_LS0_solo"].value() is False
-    assert summed_layers(group) == ["C_LS2"]
+    group["LS2_solo"].setValue(True)
+    assert group["LS0_solo"].value() is False
+    assert summed_layers(group) == ["LS2"]
+
+
+def test_exposure_reuses_the_gain_knob() -> None:
+    """Rename the gain knob, read it in stops, and keep the image the same."""
+    group = NmixGroupBuilder(LAYERS).build_all()
+    white = group.node("Grade_LS1")["white"]
+    gain = group["LS1_gain"]
+    for index, value in enumerate((4.0, 0.5, 1.0, 1.0)):
+        gain.setValue(value, index)
+
+    group["LS1_use_exposure"].setValue(True)
+    assert gain.label == "exposure"
+    assert [gain.value(index) for index in range(4)] == [2.0, -1.0, 0.0, 0.0]
+    assert [white.value(index) for index in range(4)] == [4.0, 0.5, 1.0, 1.0]
+
+    gain.setValue(3.0)
+    assert white.value(0) == 8.0
+    group["LS1_use_exposure"].setValue(False)
+    assert gain.label == "gain"
+    assert gain.value(0) == white.value(0) == 8.0
+    assert group["LS0_gain"].label == "gain"
+
+
+def test_colored_gain_keeps_its_channels() -> None:
+    """Send each channel of the gain to the same channel of the Grade."""
+    group = NmixGroupBuilder(LAYERS).build_all()
+    for index, value in enumerate((2.0, 1.0, 0.5, 1.0)):
+        group["LS1_gain"].setValue(value, index)
+
+    white = group.node("Grade_LS1")["white"]
+    assert [white.value(index) for index in range(4)] == [2.0, 1.0, 0.5, 1.0]
+
+
+def test_zero_gain_stays_black_in_stops() -> None:
+    """Convert a gain that has no exposure without failing."""
+    group = NmixGroupBuilder(LAYERS).build_all()
+    group["LS1_gain"].setValue(0.0)
+
+    group["LS1_use_exposure"].setValue(True)
+
+    assert group.node("Grade_LS1")["white"].value(0) == pytest.approx(0, abs=1e-5)
 
 
 def test_disable_cc_covers_grade_and_saturation() -> None:
     """Turn off both correction nodes of one light only."""
     group = NmixGroupBuilder(LAYERS).build_all()
 
-    group["C_LS1_cc_disable"].setValue(True)
+    group["LS1_cc_disable"].setValue(True)
 
     for prefix in ("Grade", "Saturation"):
-        assert group.node(f"{prefix}_C_LS1")["disable"].value() is True
-        assert group.node(f"{prefix}_C_LS0")["disable"].value() is False
+        assert group.node(f"{prefix}_LS1")["disable"].value() is True
+        assert group.node(f"{prefix}_LS0")["disable"].value() is False
 
 
 def test_solo_matches_the_longest_layer_name() -> None:
@@ -213,18 +266,18 @@ def test_remove_layer_reconnects_neighbours(nuke: Any, removed: str) -> None:
 def test_added_layer_keeps_existing_grades() -> None:
     """Append a light after removing one, without overlapping a column."""
     group = NmixGroupBuilder(LAYERS).build_all()
-    group.node("Grade_C_LS2")["white"].setValue(2.0)
+    group["LS2_gain"].setValue(2.0)
     builder = NmixGroupBuilder(group_node=group)
 
-    builder.remove_layer("C_LS0")
-    builder.add_layer("C_LS5")
+    builder.remove_layer("LS0")
+    builder.add_layer("LS5")
 
-    assert get_layers(group) == ["C_LS1", "C_LS2", "C_LS5"]
-    assert group.node("Grade_C_LS2")["white"].value(0) == 2.0
-    assert spine(group)[3] == "ShuffleBack_C_LS5"
-    assert group.node("Trunk_C_LS5").xpos() > group.node("Trunk_C_LS2").xpos()
-    group["C_LS5_solo"].setValue(True)
-    assert summed_layers(group) == ["C_LS5"]
+    assert get_layers(group) == ["LS1", "LS2", "LS5"]
+    assert group.node("Grade_LS2")["white"].value(0) == 2.0
+    assert spine(group)[3] == "ShuffleBack_LS5"
+    assert group.node("Trunk_LS5").xpos() > group.node("Trunk_LS2").xpos()
+    group["LS5_solo"].setValue(True)
+    assert summed_layers(group) == ["LS5"]
 
 
 def test_last_layer_cannot_be_removed() -> None:

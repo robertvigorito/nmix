@@ -1,22 +1,28 @@
 """Table view for visibility, solo, mute, and grade controls."""
 
-from collections.abc import Callable
-from typing import Any
+from typing import Any, Final
 
 from Qt import QtCore, QtWidgets
 
-from nmix.grades import GRADE_KNOBS, is_edited, reset_layer
+from nmix.constants import GRADE_KNOBS
+from nmix.context import frame_nodes, undo_group
+from nmix.grades import is_edited, reset_layer
 from nmix.layers import get_layers
-from nmix.qt_widgets.knobs import knob_value, set_knob_value
 from nmix.qt_widgets.table_button import LightMixTablePushButton
-from nmix.qt_widgets.undo import NullUndo, UndoScope
 
-ROWS = ("edit", "solo", "mute", "graded")
-ROW_SUFFIXES = {
+# Row name: end of the name of the knob it controls
+ROW_SUFFIXES: Final[dict[str, str]] = {
     "edit": "group_visible",
     "solo": "solo",
     "mute": "mute",
     "graded": "cc_disable",
+}
+ROWS: Final[tuple[str, ...]] = tuple(ROW_SUFFIXES)
+ROW_TOOLTIPS: Final[dict[str, str]] = {
+    "edit": "show or hide the grading knobs (Alt-click to expand or collapse)",
+    "solo": "show only this layer",
+    "mute": "remove this layer from the result",
+    "graded": "enable or disable grading",
 }
 
 ROW_HEIGHT = 26
@@ -43,41 +49,27 @@ QHeaderView::section:vertical:hover {
 }
 """
 
-JumpIn = Callable[[Any, list[Any]], bool]
-
 
 class LightMixTableWidget(QtWidgets.QTableWidget):
     """Table with one column of controls per light on an nmix node."""
 
     height_changed = QtCore.Signal()
 
-    def __init__(
-        self,
-        node: Any,
-        undo: UndoScope | None = None,
-        jump_in: JumpIn | None = None,
-        parent: Any = None,
-    ) -> None:
+    def __init__(self, node: Any, parent: Any = None) -> None:
         """Create the light table.
 
         Args:
             node: Node whose knobs are controlled.
-            undo: Undo scope for header toggles; a no-op scope when omitted.
-            jump_in: Callable ``(node, nodes) -> bool`` that frames internal
-                nodes. The "Jump in" menu action is only shown when provided.
             parent: Optional Qt parent.
-
-        Returns:
-            None after initialization.
         """
         super().__init__(parent)
         self.node = node
-        self._undo: UndoScope = undo if undo is not None else NullUndo()
-        self._frame_nodes = jump_in
         self._columns: list[str] = []
         # Table cells, as (row, column), where the current drag began and is now
         self._drag_start: tuple[int, int] | None = None
         self._drag_end: tuple[int, int] | None = None
+        # Whether the drag began with Alt on an edit button
+        self._drag_expands = False
         self.setSelectionMode(QtWidgets.QAbstractItemView.NoSelection)
         self.setShowGrid(False)
         self.setFrameShape(QtWidgets.QFrame.NoFrame)
@@ -102,23 +94,18 @@ class LightMixTableWidget(QtWidgets.QTableWidget):
         """
         self.setRowCount(len(ROWS))
         self.setColumnCount(len(self._columns))
-        self.setHorizontalHeaderLabels(list(self._columns))
+        self.setHorizontalHeaderLabels(self._columns)
         self.setVerticalHeaderLabels(list(ROWS))
         for column, layer in enumerate(self._columns):
             for row, row_name in enumerate(ROWS):
-                button = LightMixTablePushButton(
-                    text=row_name[:1].upper(),
-                    row=row_name,
-                    column=layer,
-                    parent=self,
-                )
-                button.setToolTip(self._tooltip(row_name, layer))
+                button = LightMixTablePushButton(row=row_name, parent=self)
+                button.setToolTip(f"{layer}: {ROW_TOOLTIPS[row_name]}")
                 button.clicked_value.connect(
                     lambda value, name=layer, operation=row_name: self._set_operation(
                         name, operation, value
                     )
                 )
-                button.context_requested.connect(
+                button.customContextMenuRequested.connect(
                     lambda point, name=layer, widget=button: self._show_context_menu(
                         name, widget, point
                     )
@@ -141,7 +128,9 @@ class LightMixTableWidget(QtWidgets.QTableWidget):
             self.horizontalHeader().sizeHint().height() + self.verticalHeader().length()
         )
         row_header_width = self.verticalHeader().sizeHint().width()
-        if row_header_width + self.horizontalHeader().length() > self.width():
+        content_width = row_header_width + self.horizontalHeader().length()
+        # The width means nothing until the panel is shown
+        if self.isVisible() and content_width > self.width():
             height += self.horizontalScrollBar().sizeHint().height()
         if self.minimumHeight() == self.maximumHeight() == height:
             return False
@@ -158,6 +147,15 @@ class LightMixTableWidget(QtWidgets.QTableWidget):
         super().resizeEvent(event)
         self._fit_height()
 
+    def showEvent(self, event: Any) -> None:  # noqa: N802
+        """Refit the height once the real width is known.
+
+        Args:
+            event: Qt show event.
+        """
+        super().showEvent(event)
+        self._fit_height()
+
     def refresh(self) -> bool:
         """Refresh button states from the node.
 
@@ -171,13 +169,11 @@ class LightMixTableWidget(QtWidgets.QTableWidget):
         for column, layer in enumerate(self._columns):
             for row, operation in enumerate(ROWS):
                 button = self.cellWidget(row, column)
-                if button is None:
-                    continue
-                value = knob_value(self.node, self._knob_name(layer, operation))
+                value = bool(self.node[f"{layer}_{ROW_SUFFIXES[operation]}"].value())
                 if operation == "graded":
-                    value = not bool(value)
+                    value = not value
                     button.set_edited(is_edited(self.node, layer))
-                button.set_value(bool(value))
+                button.set_value(value)
         return True
 
     def set_filter(self, text: str) -> bool:
@@ -195,18 +191,6 @@ class LightMixTableWidget(QtWidgets.QTableWidget):
         self._fit_height()
         return True
 
-    def _knob_name(self, layer: str, operation: str) -> str:
-        """Build the knob name for a table operation.
-
-        Args:
-            layer: Light layer name.
-            operation: Table row operation.
-
-        Returns:
-            Knob name.
-        """
-        return f"{layer}_{ROW_SUFFIXES[operation]}"
-
     def _set_operation(self, layer: str, operation: str, value: bool) -> bool:
         """Write one table operation to the node.
 
@@ -216,14 +200,12 @@ class LightMixTableWidget(QtWidgets.QTableWidget):
             value: Logical operation state.
 
         Returns:
-            True when the target knob exists and is updated.
+            True after the knob is updated.
         """
-        actual_value = not value if operation == "graded" else value
-        result = set_knob_value(
-            self.node, self._knob_name(layer, operation), actual_value
-        )
+        knob = self.node[f"{layer}_{ROW_SUFFIXES[operation]}"]
+        knob.setValue(not value if operation == "graded" else value)
         self.refresh()
-        return result
+        return True
 
     def eventFilter(self, watched: Any, event: Any) -> bool:  # noqa: N802
         """Follow drags that start on a button, which receives all their events.
@@ -233,14 +215,21 @@ class LightMixTableWidget(QtWidgets.QTableWidget):
             event: Qt event.
 
         Returns:
-            False for buttons, so that a plain click still works.
+            True to stop an Alt press on edit from also clicking the button.
         """
         if not isinstance(watched, LightMixTablePushButton):
             return super().eventFilter(watched, event)
-        if event.type() == QtCore.QEvent.MouseButtonPress:
+        # The second of two quick clicks arrives as a double click, not a press
+        if event.type() in (
+            QtCore.QEvent.MouseButtonPress,
+            QtCore.QEvent.MouseButtonDblClick,
+        ):
             if event.button() == QtCore.Qt.LeftButton:
                 index = self.indexAt(watched.pos())
                 self._drag_start = self._drag_end = (index.row(), index.column())
+                alt_held = bool(event.modifiers() & QtCore.Qt.AltModifier)
+                self._drag_expands = alt_held and watched.row == "edit"
+                return self._drag_expands
         elif self._drag_start is None:
             return False
         elif event.type() == QtCore.QEvent.MouseMove:
@@ -253,7 +242,10 @@ class LightMixTableWidget(QtWidgets.QTableWidget):
                 self._highlight_selection()
         elif event.type() == QtCore.QEvent.MouseButtonRelease:
             if event.button() == QtCore.Qt.LeftButton:
-                self._finish_drag()
+                if self._drag_expands:
+                    self._finish_expand()
+                else:
+                    self._finish_drag()
         return False
 
     def _selected_cells(self) -> list[tuple[int, int]]:
@@ -306,14 +298,31 @@ class LightMixTableWidget(QtWidgets.QTableWidget):
         targets = {
             row: not self.cellWidget(row, start_column).value for row, _ in cells
         }
-        self._undo.begin("set selected light controls")
-        try:
+        with undo_group("set selected light controls"):
             for row, column in cells:
                 if ROWS[row] == "solo" and targets[row] and column != start_column:
                     continue
                 self._set_operation(self._columns[column], ROWS[row], targets[row])
-        finally:
-            self._undo.end()
+        return True
+
+    def _finish_expand(self) -> bool:
+        """Expand or collapse the sections of the lights covered by an Alt drag.
+
+        The light where the drag began is toggled and the others are set to match.
+        Whether edit shows or hides the lights is not changed.
+
+        Returns:
+            True after the sections are changed.
+        """
+        cells = self._selected_cells() or [self._drag_start]
+        start_layer = self._columns[self._drag_start[1]]
+        layers = [self._columns[column] for column in sorted({c for _, c in cells})]
+        self._drag_start = self._drag_end = None
+        self._highlight_selection()
+
+        expanded = not self.node[f"{start_layer}_group"].value()
+        with undo_group("expand or collapse lights"):
+            self._set_expanded(layers, expanded)
         return True
 
     def _show_context_menu(self, layer: str, widget: Any, point: Any) -> bool:
@@ -343,9 +352,8 @@ class LightMixTableWidget(QtWidgets.QTableWidget):
             The menu, ready to be shown.
         """
         menu = QtWidgets.QMenu(widget)
-        if self._frame_nodes is not None:
-            jump_action = menu.addAction("Jump in")
-            jump_action.triggered.connect(lambda: self._jump_in(layer))
+        jump_action = menu.addAction("Jump in")
+        jump_action.triggered.connect(lambda: self._jump_in(layer))
         reset_action = menu.addAction("Reset to default")
         reset_action.triggered.connect(lambda: self._reset(layer))
         for suffix, layers in (("", [layer]), (" all", self._columns)):
@@ -370,7 +378,7 @@ class LightMixTableWidget(QtWidgets.QTableWidget):
             True after the sections are changed.
         """
         for layer in layers:
-            set_knob_value(self.node, f"{layer}_group", expanded)
+            self.node[f"{layer}_group"].setValue(expanded)
         return True
 
     def _reset(self, layer: str) -> bool:
@@ -382,16 +390,13 @@ class LightMixTableWidget(QtWidgets.QTableWidget):
         Returns:
             True after the grades are reset.
         """
-        self._undo.begin(f"Reset {layer} grades")
-        try:
+        with undo_group(f"Reset {layer} grades"):
             reset_layer(self.node, layer)
-        finally:
-            self._undo.end()
         self.refresh()
         return True
 
     def _jump_in(self, layer: str) -> bool:
-        """Show and frame a light's grade nodes through the injected callable.
+        """Show and frame a light's grade nodes.
 
         Args:
             layer: Light layer name.
@@ -399,12 +404,10 @@ class LightMixTableWidget(QtWidgets.QTableWidget):
         Returns:
             True when nodes were framed, otherwise False.
         """
-        prefixes = dict.fromkeys(prefix for prefix, _, _ in GRADE_KNOBS.values())
+        prefixes = {prefix for prefix, _, _ in GRADE_KNOBS.values()}
         nodes = [self.node.node(f"{prefix}_{layer}") for prefix in prefixes]
         nodes = [node for node in nodes if node is not None]
-        if not nodes or self._frame_nodes is None:
-            return False
-        return self._frame_nodes(self.node, nodes)
+        return bool(nodes) and frame_nodes(group=self.node, nodes=nodes)
 
     def _header_clicked(self, row: int) -> bool:
         """Toggle every operation in a clicked row.
@@ -415,36 +418,13 @@ class LightMixTableWidget(QtWidgets.QTableWidget):
         Returns:
             True after the row is updated.
         """
-        if row < 0 or row >= len(ROWS):
-            return False
         operation = ROWS[row]
         # Buttons hold the logical state, where "graded" is the inverse of its knob
         states = [
             self.cellWidget(row, column).value for column in range(self.columnCount())
         ]
         target = operation != "solo" and not all(states)
-        self._undo.begin(f"set all {operation} controls")
-        try:
-            for layer in list(self._columns):
+        with undo_group(f"set all {operation} controls"):
+            for layer in self._columns:
                 self._set_operation(layer, operation, target)
-        finally:
-            self._undo.end()
         return True
-
-    def _tooltip(self, operation: str, layer: str) -> str:
-        """Build a concise tooltip for one table cell.
-
-        Args:
-            operation: Table row operation.
-            layer: Light layer name.
-
-        Returns:
-            Tooltip text.
-        """
-        descriptions = {
-            "edit": "show or hide the grading knobs",
-            "solo": "show only this layer",
-            "mute": "remove this layer from the result",
-            "graded": "enable or disable grading",
-        }
-        return f"{layer}: {descriptions[operation]}"

@@ -5,7 +5,7 @@ from typing import Any, Final
 from Qt import QtCore, QtGui, QtWidgets
 
 ROW_COLORS: Final[dict[str, str]] = {
-    # The node's blue, GROUP_NODE_TILE_COLOR in nmix.builder, toned down
+    # The node's blue, GROUP_NODE_TILE_COLOR in nmix.constants, toned down
     "edit": "#3131C4",
     "solo": "#4DB88A",
     "mute": "#D9605B",
@@ -20,26 +20,16 @@ class LightMixTablePushButton(QtWidgets.QPushButton):
     """Button that toggles one nmix table operation."""
 
     clicked_value = QtCore.Signal(bool)
-    context_requested = QtCore.Signal(QtCore.QPoint)
 
-    def __init__(
-        self,
-        text: str,
-        row: str,
-        column: str,
-        parent: Any = None,
-    ) -> None:
+    def __init__(self, row: str, parent: Any = None) -> None:
         """Create a table control button.
 
         Args:
-            text: Button label.
-            row: Operation row name, which decides the color.
-            column: Component column name.
+            row: Operation row name, which decides the letter and the color.
             parent: Optional Qt parent.
         """
-        super().__init__(text, parent)
+        super().__init__(row[0].upper(), parent)
         self.row = row
-        self.column = column
         self.value = False
         self.edited = False
         self.selected = False
@@ -48,7 +38,6 @@ class LightMixTablePushButton(QtWidgets.QPushButton):
         self.setAttribute(QtCore.Qt.WA_Hover)
         self.setContextMenuPolicy(QtCore.Qt.CustomContextMenu)
         self.clicked.connect(self._clicked)
-        self.customContextMenuRequested.connect(self.context_requested)
         # Fades from 1 to 0 after a click
         self._glow = QtCore.QVariantAnimation(self)
         self._glow.setStartValue(1.0)
