@@ -7,31 +7,27 @@ Nuke node or any stand-in that implements the same methods.
 from typing import Any
 
 
-def knob_value(node: Any, name: str, index: int = 0) -> Any:
-    """Read a knob value, returning None when the knob is unavailable.
+def knob_value(node: Any, name: str) -> Any:
+    """Read a single-value knob, returning None when it is unavailable.
 
     Args:
         node: Node containing the knob.
         name: Knob name.
-        index: Component index for multivalue knobs.
 
     Returns:
         The knob value or None when the knob does not exist.
     """
     knob = node.knob(name)
-    if knob is None:
-        return None
-    return knob.value(index) if knob.arraySize() > 1 else knob.value()
+    return knob.value() if knob is not None else None
 
 
-def set_knob_value(node: Any, name: str, value: Any, index: int = 0) -> bool:
-    """Set a knob value when the knob exists.
+def set_knob_value(node: Any, name: str, value: Any) -> bool:
+    """Set a single-value knob when it exists.
 
     Args:
         node: Node containing the knob.
         name: Knob name.
         value: Value to assign.
-        index: Component index for multivalue knobs.
 
     Returns:
         True when the knob exists and was updated.
@@ -39,20 +35,5 @@ def set_knob_value(node: Any, name: str, value: Any, index: int = 0) -> bool:
     knob = node.knob(name)
     if knob is None:
         return False
-    if knob.arraySize() > 1:
-        knob.setValue(value, index)
-    else:
-        knob.setValue(value)
+    knob.setValue(value)
     return True
-
-
-def knob_names(node: Any) -> tuple[str, ...]:
-    """Return the names of all knobs on a node.
-
-    Args:
-        node: Node to inspect.
-
-    Returns:
-        Immutable knob-name collection.
-    """
-    return tuple(node.knobs().keys())

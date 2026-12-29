@@ -31,7 +31,7 @@ testpaths = ["tests"]
 line-length = 88
 target-version = "py311"
 src = ["src", "tests"]
-exclude = ["src/nmix/legacy"]
+exclude = ["archive", "src/nmix/legacy"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]

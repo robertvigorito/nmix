@@ -1,15 +1,26 @@
-"""Stateful table buttons used by the nmix control table."""
+"""Painted toggle buttons used by the nmix control table."""
 
-from typing import Any
+from typing import Any, Final
 
 from Qt import QtCore, QtGui, QtWidgets
+
+ROW_COLORS: Final[dict[str, str]] = {
+    # The node's blue, GROUP_NODE_TILE_COLOR in nmix.builder, toned down
+    "edit": "#3131C4",
+    "solo": "#4DB88A",
+    "mute": "#D9605B",
+    "graded": "#9A9A9A",
+}
+EDITED_COLOR: Final[str] = "#F2B233"
+CORNER_RADIUS: Final[float] = 4.0
+CLICK_GLOW_MS: Final[int] = 350
 
 
 class LightMixTablePushButton(QtWidgets.QPushButton):
     """Button that toggles one nmix table operation."""
 
     clicked_value = QtCore.Signal(bool)
-    context_requested = QtCore.Signal(object)
+    context_requested = QtCore.Signal(QtCore.QPoint)
 
     def __init__(
         self,
@@ -22,26 +33,31 @@ class LightMixTablePushButton(QtWidgets.QPushButton):
 
         Args:
             text: Button label.
-            row: Operation row name.
+            row: Operation row name, which decides the color.
             column: Component column name.
             parent: Optional Qt parent.
-
-        Returns:
-            None after initialization.
         """
         super().__init__(text, parent)
         self.row = row
         self.column = column
         self.value = False
-        self._editable = True
-        self.clicked.connect(self._clicked)
+        self.edited = False
+        self.selected = False
+        self.setFocusPolicy(QtCore.Qt.NoFocus)
+        self.setCursor(QtCore.Qt.PointingHandCursor)
+        self.setAttribute(QtCore.Qt.WA_Hover)
         self.setContextMenuPolicy(QtCore.Qt.CustomContextMenu)
-        self.customContextMenuRequested.connect(self._context_menu)
-        self.setFlat(True)
-        self._set_style("clear", "clearDisabled", "#8A8A8A")
+        self.clicked.connect(self._clicked)
+        self.customContextMenuRequested.connect(self.context_requested)
+        # Fades from 1 to 0 after a click
+        self._glow = QtCore.QVariantAnimation(self)
+        self._glow.setStartValue(1.0)
+        self._glow.setEndValue(0.0)
+        self._glow.setDuration(CLICK_GLOW_MS)
+        self._glow.valueChanged.connect(self._glow_changed)
 
     def set_value(self, value: bool) -> bool:
-        """Set the button state and refresh its visual style.
+        """Set the button state.
 
         Args:
             value: New logical button state.
@@ -49,131 +65,120 @@ class LightMixTablePushButton(QtWidgets.QPushButton):
         Returns:
             True after the state is updated.
         """
-        self.value = bool(value)
-        self._refresh_style()
+        self.value = value
+        self.update()
         return True
 
-    def toggle(self) -> bool:
-        """Toggle the button when the row is editable.
+    def set_edited(self, edited: bool) -> bool:
+        """Mark whether the light's grades differ from their defaults.
+
+        Args:
+            edited: Whether to use the edited color.
 
         Returns:
-            True when the value changes, otherwise False.
+            True after the state is updated.
         """
-        if not self._editable:
-            return False
-        self.value = not self.value
-        self._refresh_style()
+        self.edited = edited
+        self.update()
         return True
 
-    def set_clear(self) -> bool:
-        """Set the neutral visual state.
+    def set_selected(self, selected: bool) -> bool:
+        """Mark whether the button is part of the current drag selection.
+
+        Args:
+            selected: Whether to outline the button.
 
         Returns:
-            True after the style is updated.
+            True after the state is updated.
         """
-        return self._set_style("clear", "clearDisabled", "#8A8A8A")
-
-    def set_green(self) -> bool:
-        """Set the file-sourced visual state.
-
-        Returns:
-            True after the style is updated.
-        """
-        return self._set_style("green", "greenDisabled", "#26C800")
-
-    def set_yellow_orange(self) -> bool:
-        """Set the locally overridden visual state.
-
-        Returns:
-            True after the style is updated.
-        """
-        return self._set_style("yellowOrange", "yellowOrangeDisabled", "#FFC800")
-
-    def set_purple(self) -> bool:
-        """Set the internally graded visual state.
-
-        Returns:
-            True after the style is updated.
-        """
-        return self._set_style("purple", "purpleDisabled", "#A855F7")
+        self.selected = selected
+        self.update()
+        return True
 
     def _clicked(self) -> bool:
-        """Emit the new logical value after a click.
+        """Toggle the state, announce it and start the click glow.
 
         Returns:
             True after the signal is emitted.
         """
-        self.toggle()
+        self.set_value(not self.value)
+        self._glow.stop()
+        self._glow.start()
         self.clicked_value.emit(self.value)
         return True
 
-    def _context_menu(self, point: Any) -> bool:
-        """Emit a request for the table context menu.
+    def _glow_changed(self, _value: float) -> bool:
+        """Repaint for the next step of the click glow.
 
         Args:
-            point: Context-menu position supplied by Qt.
+            _value: Glow strength supplied by Qt, read again when painting.
 
         Returns:
-            True after the context request is emitted.
+            True after a repaint is requested.
         """
-        self.context_requested.emit(point)
-        return True
-
-    def paintEvent(self, event: Any) -> None:
-        """Draw an indicator circle behind the label when the button is enabled.
-
-        Args:
-            event: Qt paint event supplied by Qt.
-        """
-        if self.value:
-            painter = QtGui.QPainter(self)
-            painter.setRenderHint(QtGui.QPainter.Antialiasing, True)
-            painter.setPen(QtCore.Qt.NoPen)
-            painter.setBrush(self._indicator)
-            size = min(self.width(), self.height()) - 8
-            x = (self.width() - size) / 2
-            y = (self.height() - size) / 2
-            painter.drawEllipse(QtCore.QRectF(x, y, size, size))
-            painter.end()
-        super().paintEvent(event)
-
-    def _set_style(self, enabled: str, disabled: str, color: str) -> bool:
-        """Set the active and inactive dynamic properties and indicator color.
-
-        Args:
-            enabled: Property used when the button is active.
-            disabled: Property used when the button is inactive.
-            color: Indicator circle color used when the button is active.
-
-        Returns:
-            True after the style properties are updated.
-        """
-        for name in (
-            "clear",
-            "green",
-            "yellowOrange",
-            "purple",
-            "clearDisabled",
-            "greenDisabled",
-            "yellowOrangeDisabled",
-            "purpleDisabled",
-        ):
-            self.setProperty(name, False)
-        self._enabled_property = enabled
-        self._disabled_property = disabled
-        self._indicator = QtGui.QColor(color)
-        self._refresh_style()
-        return True
-
-    def _refresh_style(self) -> bool:
-        """Refresh the Qt style after a state change.
-
-        Returns:
-            True after the style is repolished.
-        """
-        self.setProperty(self._enabled_property, self.value)
-        self.setProperty(self._disabled_property, not self.value)
-        self.style().unpolish(self)
-        self.style().polish(self)
         self.update()
         return True
+
+    def paintEvent(self, _event: Any) -> None:  # noqa: N802
+        """Draw a shaded button when on and a faint outline when off.
+
+        Grading is on by default, so its button is only filled once the light has
+        been changed, and is crossed out when grading is disabled.
+
+        Args:
+            _event: Qt paint event, unused.
+        """
+        color = QtGui.QColor(EDITED_COLOR if self.edited else ROW_COLORS[self.row])
+        hovered = self.underMouse()
+        glowing = self._glow.state() == QtCore.QAbstractAnimation.Running
+        rect = QtCore.QRectF(self.rect()).adjusted(3.5, 2.5, -3.5, -2.5)
+
+        filled = self.value and (self.row != "graded" or self.edited)
+        if filled:
+            base = color.lighter(115) if hovered else color
+            top, bottom = base.lighter(118), base.darker(118)
+            if self.isDown():
+                top, bottom = bottom, top
+            border = base.lighter(150) if hovered else base.darker(150)
+            is_dark = QtGui.qGray(color.rgb()) < 100
+            text_color = QtGui.QColor("#FFFFFF" if is_dark else "#1A1A1A")
+        else:
+            top, bottom = QtGui.QColor(color), QtGui.QColor(color)
+            top.setAlpha(110 if self.isDown() else 55 if hovered else 0)
+            bottom.setAlpha(80 if self.isDown() else 30 if hovered else 0)
+            border = QtGui.QColor(color) if hovered else QtGui.QColor(128, 128, 128, 90)
+            text_color = self.palette().color(QtGui.QPalette.ButtonText)
+            text_color.setAlpha(255 if hovered else 130)
+
+        gradient = QtGui.QLinearGradient(rect.topLeft(), rect.bottomLeft())
+        gradient.setColorAt(0.0, top)
+        gradient.setColorAt(1.0, bottom)
+
+        painter = QtGui.QPainter(self)
+        painter.setRenderHint(QtGui.QPainter.Antialiasing, True)
+        if glowing:
+            strength = self._glow.currentValue()
+            halo = color.lighter(140)
+            halo.setAlphaF(0.8 * strength)
+            painter.setPen(QtGui.QPen(halo, 3.0))
+            painter.setBrush(QtCore.Qt.NoBrush)
+            painter.drawRoundedRect(rect, CORNER_RADIUS, CORNER_RADIUS)
+        if self.selected:
+            painter.setPen(QtGui.QPen(QtGui.QColor("#FFFFFF"), 2.0))
+        else:
+            painter.setPen(QtGui.QPen(border, 1.0))
+        painter.setBrush(gradient)
+        painter.drawRoundedRect(rect, CORNER_RADIUS, CORNER_RADIUS)
+        font = self.font()
+        font.setBold(filled)
+        painter.setFont(font)
+        painter.setPen(text_color)
+        painter.drawText(rect, QtCore.Qt.AlignCenter, self.text())
+        if self.row == "graded" and not self.value:
+            painter.setPen(QtGui.QPen(color.lighter(130), 2.0))
+            inset = CORNER_RADIUS / 2
+            painter.drawLine(
+                rect.bottomLeft() + QtCore.QPointF(inset, -inset),
+                rect.topRight() + QtCore.QPointF(-inset, inset),
+            )
+        painter.end()

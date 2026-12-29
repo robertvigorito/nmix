@@ -1,7 +1,6 @@
 """Nuke adapters for nmix widgets.
 
-This is the only nmix module that imports ``nuke``. Every import is lazy so the
-package can be imported and tested outside Nuke.
+Every ``nuke`` import is lazy so the widgets can be imported and tested outside Nuke.
 """
 
 from typing import Any
@@ -24,25 +23,6 @@ def active_node() -> Any:
     if node is None:
         raise RuntimeError("nmix widget has no active Nuke node")
     return node
-
-
-def active_knob() -> Any:
-    """Return the knob owning the active custom widget.
-
-    Returns:
-        The active Nuke knob.
-
-    Raises:
-        RuntimeError: If called outside a Nuke knob callback.
-    """
-    try:
-        import nuke
-    except ImportError as error:
-        raise RuntimeError("nmix widgets require a Nuke Python environment") from error
-    knob = nuke.thisKnob()
-    if knob is None:
-        raise RuntimeError("nmix widget has no active Nuke knob")
-    return knob
 
 
 class NukeUndo:

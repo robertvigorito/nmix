@@ -1,16 +1,30 @@
-"""Main tab widget composing the nmix control views."""
+"""Main widget of the nmix node: the light table and its filter."""
 
 from typing import Any
 
 from Qt import QtCore, QtWidgets
 
-from nmix.qt_widgets.advanced import LightMixAdvancedWidget
 from nmix.qt_widgets.table import JumpIn, LightMixTableWidget
 from nmix.qt_widgets.undo import UndoScope
 
+FILTER_STYLE = """
+QLineEdit {
+    border: 1px solid rgba(128, 128, 128, 110);
+    border-radius: 4px;
+    padding: 2px 6px;
+}
+QLineEdit:hover {
+    border-color: rgba(242, 178, 51, 150);
+}
+QLineEdit:focus {
+    border-color: #F2B233;
+    background: rgba(242, 178, 51, 30);
+}
+"""
+
 
 class LightMixTabWidget(QtWidgets.QTabWidget):
-    """Tab widget for light, component, shading, and advanced controls."""
+    """Tab widget holding the light table, with a filter beside the tab."""
 
     def __init__(
         self,
@@ -19,11 +33,11 @@ class LightMixTabWidget(QtWidgets.QTabWidget):
         jump_in: JumpIn | None = None,
         parent: Any = None,
     ) -> None:
-        """Create all nmix control tabs for a node.
+        """Create the nmix controls for a node.
 
         Args:
             node: Node whose knobs are controlled.
-            undo: Undo scope passed to each table; a no-op scope when omitted.
+            undo: Undo scope passed to the table; a no-op scope when omitted.
             jump_in: Optional ``(node, nodes) -> bool`` callable for table
                 "Jump in" actions.
             parent: Optional Qt parent.
@@ -33,81 +47,41 @@ class LightMixTabWidget(QtWidgets.QTabWidget):
         """
         super().__init__(parent)
         self.node = node
-        self._undo = undo
-        self._jump_in = jump_in
-        self._tables: list[LightMixTableWidget] = []
-        self._build_tabs()
+        self.table = LightMixTableWidget(
+            node=node, undo=undo, jump_in=jump_in, parent=self
+        )
+        self.addTab(self.table, "Lights")
         self.filter_edit = QtWidgets.QLineEdit(self)
         self.filter_edit.setPlaceholderText("Filter lights")
         self.filter_edit.setClearButtonEnabled(True)
-        self.filter_edit.textChanged.connect(self._apply_filter)
+        self.filter_edit.setStyleSheet(FILTER_STYLE)
+        self.filter_edit.textChanged.connect(self.table.set_filter)
         self.setCornerWidget(self.filter_edit, QtCore.Qt.TopRightCorner)
-        self.currentChanged.connect(self._tab_changed)
-        self.setCurrentIndex(0)
-        return None
+        # Without the frame around the page there is no empty box below the table
+        self.setDocumentMode(True)
+        self.table.height_changed.connect(self._fit_height)
+        self._fit_height()
 
-    def _build_tabs(self) -> bool:
-        """Build category and advanced tabs.
+    def _fit_height(self) -> bool:
+        """Make the panel exactly as tall as the table.
 
         Returns:
-            True after all tabs are created.
+            True after the height is set.
         """
-        for title, category in (
-            ("Lights", "multi"),
-            ("Diffuse", "diffuse"),
-            ("Specular", "specular"),
-            ("Shading", "shading"),
-        ):
-            table = LightMixTableWidget(
-                category,
-                node=self.node,
-                undo=self._undo,
-                jump_in=self._jump_in,
-                parent=self,
-            )
-            self._tables.append(table)
-            self.addTab(table, title)
-        self.advanced = LightMixAdvancedWidget(node=self.node, parent=self)
-        self.advanced.refresh_requested.connect(self.refresh)
-        self.addTab(self.advanced, "Advanced")
+        bar_height = max(
+            self.tabBar().sizeHint().height(), self.filter_edit.sizeHint().height()
+        )
+        self.setFixedHeight(bar_height + self.table.maximumHeight() + 4)
         return True
 
     def refresh(self) -> bool:
-        """Refresh every table and the advanced panel.
+        """Refresh the table and reapply the filter.
 
         Returns:
-            True after all child views are refreshed.
+            True after the table is refreshed.
         """
-        for table in self._tables:
-            table.refresh()
-        self.advanced.refresh()
-        return True
-
-    def _apply_filter(self, text: str) -> bool:
-        """Apply the light-name filter to every category table.
-
-        Args:
-            text: Filter text typed by the user.
-
-        Returns:
-            True after all tables are filtered.
-        """
-        for table in self._tables:
-            table.set_filter(text)
-        return True
-
-    def _tab_changed(self, index: int) -> bool:
-        """Refresh the selected tab after navigation.
-
-        Args:
-            index: Newly selected tab index.
-
-        Returns:
-            True after the selected view is refreshed.
-        """
-        widget = self.widget(index)
-        if hasattr(widget, "refresh"):
-            widget.refresh()
+        self.table.refresh()
+        self.table.set_filter(self.filter_edit.text())
         return True
 
     def makeUI(self) -> Any:

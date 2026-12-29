@@ -1,86 +1,48 @@
-"""Open the nmix control table outside of Nuke with a stub node.
+"""Open the nmix control panel outside of Nuke on a fake node.
 
 Usage:
-    python tools/preview_table.py [multi|diffuse|specular|shading]
+    uv run python tools/preview_table.py [light count] [image path]
 
-Set QT_QPA_PLATFORM=offscreen to run without a display (checks only).
+With an image path the panel is saved to that file instead of staying open.
 """
 
 import faulthandler
 import sys
-import traceback
 from pathlib import Path
-
-SRC = Path(__file__).resolve().parents[1] / "src"
-sys.path.insert(0, str(SRC))
 
 from Qt import QtWidgets
 
-from nmix.qt_widgets.table import LightMixTableWidget  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tests"))
 
-# Dump the native stack on hard crashes (segfaults, aborts) instead of exiting silently.
-faulthandler.enable()
-
-
-def _report_exception(exc_type, exc_value, exc_tb) -> None:
-    """Print unhandled Python exceptions instead of letting Qt abort.
-
-    Args:
-        exc_type: Exception class.
-        exc_value: Exception instance.
-        exc_tb: Traceback object.
-
-    Returns:
-        None after the traceback is printed.
-    """
-    traceback.print_exception(exc_type, exc_value, exc_tb)
-
-
-sys.excepthook = _report_exception
-_WINDOW = None
-
-
-class StubKnob:
-    """Minimal knob stand-in that reports a default value."""
-
-    def __init__(self, value: bool = False) -> None:
-        self._value = value
-
-    def value(self) -> bool:
-        return self._value
-
-    def arraySize(self) -> int:
-        return 1
-
-    def setValue(self, value: bool) -> None:
-        self._value = value
-
-
-class StubNode:
-    """Minimal Nuke node stand-in: knobs are created on first access."""
-
-    def __init__(self) -> None:
-        self._knobs: dict[str, StubKnob] = {}
-
-    def knob(self, name: str) -> StubKnob:
-        return self._knobs.setdefault(name, StubKnob())
-
-    def knobs(self) -> dict[str, StubKnob]:
-        return self._knobs
+import fake_nuke  # noqa: E402
 
 
 def main(argv: list[str]) -> int:
-    category = argv[1] if len(argv) > 1 else "multi"
-    app = QtWidgets.QApplication.instance() or QtWidgets.QApplication(sys.argv)
-    # Keep a module-level reference so the window is never garbage-collected while shown.
-    global _WINDOW
-    _WINDOW = LightMixTableWidget(category, node=StubNode())
-    _WINDOW.setWindowTitle(f"nmix table: {category}")
-    _WINDOW.resize(900, 200)
-    _WINDOW.show()
-    if "offscreen" in app.platformName():
-        print(f"built {category} table: {_WINDOW.columnCount()} columns")
-        return 0
+    """Build a node with the real builder and show its panel.
+
+    Args:
+        argv: Command-line arguments.
+
+    Returns:
+        Process exit status.
+    """
+    faulthandler.enable()
+    nuke = fake_nuke.install()
+    # nmix binds the nuke module when it is imported, so the fake goes first
+    from nmix.create import create_prebuilt
+    from nmix.nuke.widgets import LightMixTabWidget
+
+    app = QtWidgets.QApplication(argv)
+    group = create_prebuilt(int(argv[1]) if len(argv) > 1 else 4)
+    group.node("Grade_C_LS1")["white"].setValue(1.5)
+    group["C_LS0_mute"].setValue(True)
+    nuke.context = (group, group["nmix_table"])
+    widget = group["nmix_table"].widget = LightMixTabWidget()
+    widget.setWindowTitle("nmix preview")
+    widget.resize(700, 200)
+    widget.show()
+    if len(argv) > 2:
+        return 0 if widget.grab().save(argv[2]) else 1
     return app.exec()
 
 
