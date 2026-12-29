@@ -1,131 +1,104 @@
 # nmix
 
-`nmix` is a self-contained Nuke tool for rebuilding a beauty image from
-light-render channels and regrading those channels independently.
+nmix lets you relight a render in Nuke. It splits your render into its separate
+lights, gives each one its own grade, and adds them back together. Make the key
+warmer, turn the rim down or switch a light off, all without a re-render.
 
-## Development with uv
+## Quick start
 
-Install the locked
-development environment and run the checks with:
+1. Select your render in the node graph.
+2. In the Nodes menu, choose **wgid > nmix > Auto from AOVs**.
+3. View the new nmix node.
+4. Open a light in the node's properties and start grading.
 
-```bash
-uv sync
-uv run ruff format --check .
-uv run ruff check .
-uv run pytest
-```
+nmix finds the lights for you, as long as they are named `LS0`, `LS1` and so on.
 
-Nuke is a studio runtime and is deliberately not installed from PyPI. Nuke
-integration modules are imported only when executed inside Nuke.
+### Other ways to create it
 
-## Development with Rez
+- **Select AOVs...** lets you pick the lights yourself. Use this if yours have
+  different names.
+- **2 lights** to **20 lights** makes a node with that many lights.
+- **With exposure** has the same choices, but every light starts in stops.
 
-Resolve the repository as a Rez package and expose its `src` directory. The
-package requires the studio `qt-6` package and uses `uv` for builds:
+## Grading a light
 
-```bash
-rez-env nmix
-```
+Click a light's name to open its controls.
 
-Build through Rez from the repository root:
+| Control | What it does |
+|---|---|
+| gain, multiply | Make the light brighter, darker or a different color |
+| offset | Adds or takes away the same amount everywhere |
+| gamma | Mostly changes the midtones |
+| saturation | Makes the color stronger or weaker |
+| disable cc | Turns your grade off so you can compare |
+| solo | Shows only this light |
+| mute | Turns this light off |
+| use exposure | Lets you work in stops |
 
-```bash
-rez-build -i
-```
+**Working in stops:** tick **use exposure** and the gain knob becomes **exposure**.
+`+1` is twice as bright, `-1` is half as bright and `0` is no change. Your image
+stays the same when you switch, unless the gain is animated or has an expression.
 
-The Rez build backend runs `uv build` and writes the Python distributions to
-`dist/`. The build environment must be able to resolve the package's Rez
-requirements, including `qt-6`, `nuke`, and the `uv` build requirement.
+## The light table
 
-The Rez definition keeps Python package metadata and development dependencies
-in `pyproject.toml`; Rez supplies Qt 6, the uv build tool, the studio runtime
-environment, and Nuke command integration. The package does not require a Rez
-`python` family because Nuke supplies the interpreter in production.
+The table at the top shows all your lights side by side, one column each.
 
-## Build and install
+| Button | What it does |
+|---|---|
+| **E** (edit) | Shows or hides the light's controls |
+| **S** (solo) | Shows only this light. You can solo one at a time |
+| **M** (mute) | Turns the light off |
+| **G** (graded) | Turns the light's grade on or off |
 
-Build the Python distribution with uv:
+The **G** button turns amber once you change a light, and has a line through it when
+the grade is off.
 
-```bash
-uv build
-```
+### Shortcuts
 
-The wheel and source archive are written to `dist/`. Install the wheel into
-the Python environment used by Nuke, or expose the checkout through Rez:
+- **Change several at once:** click and drag across the buttons.
+- **Change every light:** click the row's name, such as **mute**.
+- **Open or close a light's controls:** hold **Alt** and click **E**.
+- **Find a light:** type part of its name in the filter box.
+- **More options:** right-click a button to reset the light, open or close its
+  controls, or jump to its nodes.
 
-```bash
-rez-env nmix -- nuke
-```
+## Adding and removing lights
 
-The Rez package sets `NMIX_ROOT` and adds `src` to `PYTHONPATH`. If you are
-not using Rez, add the checkout's `src` directory to Nuke's Python path in
-your `menu.py` or `init.py`:
+These buttons are in the **Advanced** tab. The lights you keep also keep their grades.
 
-```python
-import sys
+- **Add new lights** only shows up when your render has lights that aren't on the node
+  yet, such as after a new version. One click adds them all.
+- **Update lights...** lets you tick which lights from your render to use.
+- **Add lights...** adds as many new lights as you ask for.
+- **Remove lights...** lets you tick the lights you want to delete.
 
-sys.path.insert(0, "/path/to/nmix/src")
-```
+## Copying your grades to another shot
 
-## Create and use the node
+1. In the **Advanced** tab, click **Export** and choose where to save the file.
+2. Open the other shot and select its nmix node.
+3. In its **Advanced** tab, click **Import** and choose that file.
 
-nmix creates a Nuke `Group` that splits a render into its light AOVs, grades
-each one, and adds them back together. The commands are under `wgid/nmix` in
-the Nodes menu. Select the render first.
+Grades go to the lights with the same name. All other lights stay as they were.
 
-- **2 lights** to **20 lights**, in steps of two, use the layers `C_LS0`,
-  `C_LS1` and so on.
-- **Select AOVs...** lists the RGB layers of the selected node. Layers named
-  `C_LS<number>` are ticked at the start.
+nmix remembers the file you chose. To use a different one, change or clear
+**export file**.
 
-The output is the sum of the chosen lights only. Anything in the beauty that is
-not in those layers is not added back.
+## Common questions
 
-### Lights tab
+**My image doesn't match the original beauty.**
+nmix only adds up the lights on the node. Use **Update lights...** to check that none
+are missing. Anything that isn't in a light, such as a separate emission pass, needs
+to be added too.
 
-Each light has one column. Click a row name to change every light, or drag
-across buttons to change several rows or lights at once.
+**One of my lights is black.**
+Your render probably doesn't have that light. Check its name against your render's
+layers.
 
-- **edit** shows or hides the light's grading knobs. It is on by default.
-- **solo** shows only that light. One light can be soloed at a time.
-- **mute** removes the light from the result.
-- **graded** turns the grades on or off. It is amber when they were changed and
-  crossed out when they are off.
+**A light's controls have disappeared.**
+Click its **E** button to bring them back.
 
-Right-click a light to jump to its nodes inside the group, reset its grades, or
-expand and collapse its grading knobs or those of every light.
-Solo and mute change the beauty only; the graded light layers are still passed
-downstream.
+**I made a mess of a light.**
+Right-click it in the table and choose **Reset to default**. You can also undo.
 
-### Changing lights and presets
-
-These have no buttons yet. Select the nmix node and use the Script Editor:
-
-```python
-from pathlib import Path
-
-import nuke
-from nmix.create import update_lights
-from nmix.presets import load_preset, save_preset
-
-node = nuke.selectedNode()
-update_lights(node)                          # choose which lights the node has
-save_preset(node, Path("/tmp/grades.json"))  # store the grades as JSON
-load_preset(node, Path("/tmp/grades.json"))  # apply them to matching lights
-```
-
-Nodes you added inside a removed light's branch are deleted with it.
-
-Grading, solo and mute use Nuke links and expressions, so rendering does not
-need nmix to be installed.
-
-## Preview without Nuke
-
-```bash
-uv run python tools/preview_table.py 4
-```
-
-## Archived code
-
-`archive/` holds the earlier builders, widgets, tests and `nmix_light20.gizmo`
-until testing in Nuke is complete. It is not packaged and nothing imports it.
+**nmix isn't in my menu.**
+Ask your TD or pipeline team to set it up.

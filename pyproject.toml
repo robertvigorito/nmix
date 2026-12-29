@@ -16,6 +16,7 @@ requires = ["hatchling"]
 [dependency-groups]
 dev = [
     "pytest>=8.0",
+    "pytest-cov>=7.1.0",
     "ruff>=0.9",
     "types-nuke>=13.2.8.0",
 ]

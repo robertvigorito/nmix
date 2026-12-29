@@ -76,6 +76,6 @@ test: ## run tests quickly with the default Python
 
 
 coverage: ## create an HTML coverage report
-	uv run pytest ./tests
+	uv run pytest ./tests --cov=src --cov-report=term-missing --cov-report=html
 	@echo "Coverage HTML report is available at htmlcov/index.html"
 
